@@ -215,7 +215,17 @@ sous le prix habituel et revendre.
   d'objet pèse beaucoup plus). Ne pas classer les objets sur leurs stats.
 - Score de spéculation : à écrire dans `build_site.py` après 4 relevés. Chaque note
   doit être expliquée (écart à la médiane, offres disparues, marge après taxe).
-  Une offre disparue peut avoir été vendue OU retirée : toujours le dire.
+- Offres disparues : une offre peut disparaître parce qu'elle est **vendue, retirée ou
+  expirée**. Durées de mise en vente : 7, 14 ou 28 jours, donc aucune offre n'expire
+  moins de 7 jours après sa mise en vente. Identifiant d'une offre : (objet, quantité,
+  prix), puisque l'HDV ne montre pas le vendeur. Classement d'une disparition :
+  - offre absente au relevé A, présente au relevé B, disparue au relevé C avec
+    C ≤ A + 7 jours → pas une expiration : « vendue ou retirée » ;
+  - même objet et même quantité revenus à un autre prix → « prix modifié » ;
+  - offre identique revenue → « remise en vente » ;
+  - offre déjà là au premier relevé, ou C > A + 7 jours → « âge inconnu ».
+  Vente et retrait ne se distinguent jamais : ne jamais écrire « vendue » seul.
+  D'où des relevés espacés de **3,5 jours au plus** (deux par semaine).
 - Avant cela, le site peut montrer les « achats-reventes immédiats » : écart entre la
   1re et la 2e offre à quantité égale, marge = 2e prix − 1 − 1re − taxe sur la revente.
 

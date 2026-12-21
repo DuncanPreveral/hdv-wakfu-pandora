@@ -14,8 +14,9 @@
   "total_objets": {"y0": 235, "y1": 265, "x0": 378, "x1": 500},
   "detection": {"seuil_difference": 2.0, "images_stables_min": 4},
   "hdv": {
-    "_note": "Taxe de mise en vente relevée en jeu par Duncan le 21/12/2026 : 1,67 % du prix pour 7 jours, payée même si l'objet ne se vend pas.",
+    "_note": "Relevé en jeu par Duncan le 21/12/2026 : mise en vente pour 7, 14 ou 28 jours ; taxe de 1,67 % du prix pour 7 jours (taux des autres durées non relevé), payée même si l'objet ne se vend pas.",
     "taxe_mise_en_vente": 0.0167,
-    "duree_jours": 7
+    "duree_jours": 7,
+    "durees_possibles_jours": [7, 14, 28]
   }
 }
