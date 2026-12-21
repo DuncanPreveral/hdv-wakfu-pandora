@@ -78,10 +78,10 @@ def singulier(titre):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cdn", help="dossier du cache CDN (par défaut : la version la plus récente)")
-    ap.add_argument("--avec-stats", action="store_true",
-                    help="écrit aussi les caractéristiques des objets dans docs/data.json. "
-                         "Désactivé par défaut : docs/ est publié, et la licence du CDN Ankama "
-                         "n'a pas encore été vérifiée (voir CLAUDE.md).")
+    ap.add_argument("--avec-fiches", "--avec-stats", dest="avec_fiches", action="store_true",
+                    help="écrit aussi les caractéristiques et la description des objets dans "
+                         "docs/data.json. Désactivé par défaut : docs/ est publié, et la licence "
+                         "du CDN Ankama n'a pas encore été vérifiée (voir CLAUDE.md).")
     args = ap.parse_args()
 
     fichiers = sorted(RELEVES.glob("*.json"))
@@ -134,17 +134,20 @@ def main():
                 stats.append(t)
         fiche = {"id": d["item"]["id"], "gfx": d["item"]["graphicParameters"]["gfxId"],
                  "type": types.get(d["item"]["baseParameters"]["itemTypeId"], "")}
-        if args.avec_stats:
+        if args.avec_fiches:
             fiche["stats"] = stats
             if caches:
                 fiche["caches"] = caches
+            desc = " ".join((cands[0].get("description") or {}).get("fr", "").split())
+            if desc:
+                fiche["desc"] = desc
         fiches.append(fiche)
 
     if problemes:
         print("Noms sans correspondance unique dans le CDN (fiche laissée vide) :")
         for p in problemes:
             print("  -", p)
-    if non_traduits and args.avec_stats:
+    if non_traduits and args.avec_fiches:
         detail = ", ".join(f"action {k} ×{n}" for k, n in sorted(non_traduits.items()))
         print(f"Effets non traduits (non affichés) : {detail}")
 
@@ -153,7 +156,7 @@ def main():
     SORTIE.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"{SORTIE.relative_to(RACINE)} : {len(noms)} objets, {len(releves)} relevé(s), "
           f"{sum(f is not None for f in fiches)} fiches CDN (version {cdn.name}), "
-          f"caractéristiques {'incluses' if args.avec_stats else 'non incluses'}.")
+          f"caractéristiques et descriptions {'incluses' if args.avec_fiches else 'non incluses'}.")
 
 
 if __name__ == "__main__":

@@ -90,7 +90,9 @@ tr:nth-child(even) td{background:var(--row2)}
 .r{text-align:right}
 .stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:4px 16px}
 .stats li{padding:3px 0;border-bottom:1px dashed var(--line);font-variant-numeric:tabular-nums}
-#tip{position:fixed;z-index:10;width:280px;padding:12px 14px;border-radius:10px;background:var(--panel);border:1px solid var(--teal2);box-shadow:0 10px 30px #0008;pointer-events:none;font-size:14px}
+.desc{margin:0 0 12px;font-style:italic;color:var(--mut);line-height:1.45}
+#tip .desc{margin:8px 0 0;font-size:13px}
+#tip{position:fixed;z-index:10;width:300px;padding:12px 14px;border-radius:10px;background:var(--panel);border:1px solid var(--teal2);box-shadow:0 10px 30px #0008;pointer-events:none;font-size:14px}
 #tip[hidden]{display:none}
 #tip b{display:block;font:700 18px Alegreya,serif}
 #tip .stats{grid-template-columns:1fr;margin-top:8px}
@@ -104,7 +106,7 @@ tr:nth-child(even) td{background:var(--row2)}
 <p class="note" id="cNote"></p>
 <h3 id="oTitle">Offres du dernier relevé</h3>
 <table><thead><tr><th>Quantité</th><th class="r">Prix</th><th class="r">Écart au mini</th></tr></thead><tbody id="offers"></tbody></table>
-<div id="sStats" hidden><h3>Caractéristiques</h3>
+<div id="sStats" hidden><h3>Description et caractéristiques</h3>
 <div id="dStats"></div></div>
 </section>
 </main>
@@ -142,8 +144,9 @@ function sprite(el,i){
 function statsHtml(i){
   const f=fiche(i);
   if(!f)return '<p class="note">Fiche officielle introuvable pour cet objet.</p>';
-  const li=f.stats.map(t=>`<li>${esc(t)}</li>`).join('');
-  return (li?`<ul class="stats">${li}</ul>`:'<p class="note">Aucune caractéristique.</p>')+(f.caches?`<p class="note">${f.caches} effet${f.caches>1?'s':''} non affiché${f.caches>1?'s':''} (format pas encore géré).</p>`:'');
+  const li=(f.stats||[]).map(t=>`<li>${esc(t)}</li>`).join('');
+  return (f.desc?`<p class="desc">${esc(f.desc)}</p>`:'')+
+    (li?`<ul class="stats">${li}</ul>`:f.stats?'<p class="note">Aucune caractéristique.</p>':'')+(f.caches?`<p class="note">${f.caches} effet${f.caches>1?'s':''} non affiché${f.caches>1?'s':''} (format pas encore géré).</p>`:'');
 }
 
 function build(){
@@ -225,9 +228,9 @@ $('sort').addEventListener('change',list);
 const ro=new ResizeObserver(draw); ro.observe($('chart'));
 addEventListener('claude:export',e=>e.detail.setRows('#list',stats.filter(s=>s.cur.length).map(s=>({'Objet':s.name,'Prix mini (kamas)':s.min,'Offres':s.cur.length}))));
 fetch('data.json').then(r=>r.json()).then(d=>{
-  D=d; hasStats=!!d.fiches?.some(f=>f?.stats);
+  D=d; hasStats=!!d.fiches?.some(f=>f?.stats||f?.desc);
   $('sStats').hidden=!hasStats;
-  if(d.cdn)$('cdnv').textContent=`${hasStats?'Types et caractéristiques':'Types d\'objets'} : données officielles d'Ankama (version ${d.cdn}). `;
+  if(d.cdn)$('cdnv').textContent=`${hasStats?'Types, descriptions et caractéristiques':'Types d\'objets'} : données officielles d'Ankama (version ${d.cdn}). `;
   build();list();
 }).catch(()=>{$('sub').textContent='Impossible de charger les données.'});
 }

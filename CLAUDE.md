@@ -81,15 +81,16 @@ docs/                       # ce que GitHub Pages sert
 - `items[i]` est un nom d'objet. Son icône est la case `i` de `icons.jpg`, une planche
   de `cols` colonnes de cases de `size`×`size` px.
 - Champs ajoutés par `tools/build_site.py` : `"cdn": "1.94.3.65"` (version du cache CDN)
-  et `"fiches"`, parallèle à `items` : `{"id", "gfx", "type", "stats": ["272 PV", …],
+  et `"fiches"`, parallèle à `items` : `{"id", "gfx", "type", "stats": ["272 PV", …], "desc",
   "caches": n}` (ou `null` si aucune correspondance unique). `caches` compte les effets
   dont le gabarit n'est pas encore traduit (action 39 pour l'instant) : ils ne sont pas
   affichés plutôt que devinés. Un champ optionnel `"icones"` (adresse de base, suivie de
   `gfx` + `.png`) active les icônes officielles ; absent, la page garde `icons.jpg`.
-- `stats` et `caches` ne sont écrits qu'avec `python tools/build_site.py --avec-stats`.
+  Décision du 21/12/2026 : on garde les icônes découpées dans la vidéo.
+- `stats`, `caches` et `desc` (description) ne sont écrits qu'avec `python tools/build_site.py --avec-fiches`.
   Par défaut, ils sont absents (décision du 21/12/2026) : `docs/` est public, et la
-  licence du CDN n'a pas encore été vérifiée. Sans `stats`, la page masque la section
-  « Caractéristiques » et l'infobulle.
+  licence du CDN n'a pas encore été vérifiée. Sans `stats` ni `desc`, la page masque la section
+  « Description et caractéristiques » et l'infobulle.
 - Correspondance nom → objet CDN : nom français + niveau + rareté du filtre
   (Légendaire = `rarity` 4). Le nom seul ne suffit pas : beaucoup d'objets existent
   en Mythique et en Légendaire sous le même nom.
