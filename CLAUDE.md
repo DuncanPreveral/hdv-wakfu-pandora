@@ -204,8 +204,9 @@ But de Duncan (21/12/2026) : repérer les meilleurs objets de la tranche pour ac
 sous le prix habituel et revendre.
 
 - Rythme : **deux relevés par semaine**, même recherche, si possible à la même heure.
-- Taxe HDV : **1,67 % du prix de mise en vente pour 7 jours** (`config.json` → `hdv`),
-  payée à la mise en vente, même sans vente. Remettre en vente = repayer.
+- Taxe HDV (`config.json` → `hdv`) : **1,67 % pour 7 jours, 2,5 % pour 14 jours,
+  5 % pour 28 jours**, en % du prix de mise en vente, payée même sans vente.
+  Remettre en vente = repayer. Les calculs utilisent 7 jours par défaut.
 - Critères d'un bon candidat, par ordre d'importance : il se vend (offres qui
   disparaissent d'un relevé à l'autre, journal des ventes), son prix varie, il est
   sous sa médiane des derniers relevés, la marge couvre la taxe.
