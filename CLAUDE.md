@@ -104,10 +104,16 @@ suivante à un rythme d'environ une seconde par page.
 1. **Détection des pages** (`tools/detect_pages.py`) : on compare la zone des lignes
    d'une image à la suivante. Un segment stable d'au moins 4 images correspond à une
    page, et on garde l'image du milieu.
-2. **Lecture des lignes** par OCR. Tesseract (`fra`) ou EasyOCR : en choisir un,
-   l'essayer sur la vidéo de référence et noter le résultat ici. Chaque page a
+2. **Lecture des lignes** par OCR. Chaque page a
    9 lignes (la dernière peut en avoir moins). Colonnes à lire : nom, niveau,
    quantité, prix. Lire aussi le numéro « Page X / N » et le total « N Objets ».
+   Choix (21/12/2026) : **Tesseract 5.4** (`winget install UB-Mannheim.TesseractOCR`,
+   puis `fra.traineddata` de `tessdata_best` dans `~/tessdata`), image agrandie ×3 et
+   binarisée (Otsu). Chiffres en `eng` avec liste blanche `0-9`, noms en `fra`.
+   Sur la vidéo de référence : niveaux, quantités et prix lus sans erreur. Côté noms,
+   25 erreurs sur 254 (apostrophe ’, « Griîfue », « CŒil », nom coupé par la colonne),
+   toutes corrigées par l'étape 3. La colonne prix doit s'arrêter avant le symbole
+   kamas (x 1176), sinon il est lu comme un chiffre.
 3. **Correction des noms** : rapprocher chaque nom lu de la liste officielle des noms
    français de `items.json` (CDN), par correspondance approximative. Signaler tout
    nom dont la correspondance est faible.
@@ -115,7 +121,11 @@ suivante à un rythme d'environ une seconde par page.
    - le nombre de lignes lues est égal au total « N Objets » affiché ;
    - les numéros de page vont de 1 à N, sans trou ni doublon ;
    - les prix respectent l'ordre de tri affiché d'une ligne à l'autre, pages comprises
-     (sur la vidéo de référence ils décroissent ; vérifier le sens sur chaque vidéo) ;
+     (sur la vidéo de référence ils décroissent ; vérifier le sens sur chaque vidéo).
+     Le tri n'est actif que si l'en-tête « Prix » porte une flèche ▼. La pastille
+     « Les moins chers » ne suffit pas : sur la vidéo du 21/12 à 15 h 23, sans flèche,
+     la liste n'était pas triée et le relevé a été refusé. Cliquer sur « Prix » avant
+     d'enregistrer ;
    - les prix sont des entiers positifs.
    Si un contrôle échoue, ne rien écrire et afficher les lignes en cause.
 5. **Icônes** : découpées dans l'image de la page, à gauche de chaque ligne.
@@ -133,7 +143,7 @@ suivante à un rythme d'environ une seconde par page.
 | Nom | x ≈ 445→715 |
 | Niveau | x ≈ 715→770 |
 | Quantité | x ≈ 960→1050 |
-| Prix | x ≈ 1040→1185 |
+| Prix | x ≈ 1040→1176 (sans le symbole kamas) |
 | « Page X / N » | y ≈ 900→935, x ≈ 1070→1180 |
 | « N Objets » | y ≈ 235→265, x ≈ 378→500 |
 
@@ -190,6 +200,8 @@ git add data docs && git commit -m "Relevé du 28/12" && git push
 2. Écrire `tools/releve.py` (détection des pages + OCR + contrôles + écriture du JSON).
    Le valider sur la vidéo du 21/12 : il doit retrouver exactement les 254 lignes
    de `data/releves/2026-12-21_…json`, qui a été vérifié ligne par ligne.
+   **Fait le 21/12/2026** : la sortie sur `videos/2026-12-21_equipements-legendaire-156-170.mp4`
+   est identique, octet par octet, au relevé de référence (environ 2 min 20 s).
 3. Écrire `tools/build_site.py`, qui doit reproduire `docs/data.json` à l'identique
    à partir du seul relevé existant.
 4. Gérer plusieurs recherches (une par catégorie HDV) : sélecteur sur le site, et
