@@ -198,6 +198,27 @@ git add data docs && git commit -m "Relevé du 28/12" && git push
 6. Plus tard, si utile : une icône par fichier plutôt qu'une planche, pour éviter
    de tout régénérer quand un nouvel objet apparaît.
 
+## Objectif d'analyse : spéculer dans la tranche
+
+But de Duncan (21/12/2026) : repérer les meilleurs objets de la tranche pour acheter
+sous le prix habituel et revendre.
+
+- Rythme : **deux relevés par semaine**, même recherche, si possible à la même heure.
+- Taxe HDV : **1,67 % du prix de mise en vente pour 7 jours** (`config.json` → `hdv`),
+  payée à la mise en vente, même sans vente. Remettre en vente = repayer.
+- Critères d'un bon candidat, par ordre d'importance : il se vend (offres qui
+  disparaissent d'un relevé à l'autre, journal des ventes), son prix varie, il est
+  sous sa médiane des derniers relevés, la marge couvre la taxe.
+- Un objet à vendeur unique est souvent un **mauvais** candidat (peu liquide). Les bons
+  candidats ont un vrai marché : plusieurs vendeurs, prix proches.
+- Constat sur le relevé du 21/12 : les stats seules ne prédisent pas le prix (le type
+  d'objet pèse beaucoup plus). Ne pas classer les objets sur leurs stats.
+- Score de spéculation : à écrire dans `build_site.py` après 4 relevés. Chaque note
+  doit être expliquée (écart à la médiane, offres disparues, marge après taxe).
+  Une offre disparue peut avoir été vendue OU retirée : toujours le dire.
+- Avant cela, le site peut montrer les « achats-reventes immédiats » : écart entre la
+  1re et la 2e offre à quantité égale, marge = 2e prix − 1 − 1re − taxe sur la revente.
+
 ## Manière de travailler
 
 - Avant de modifier le pipeline, le relancer sur la vidéo de référence et comparer
