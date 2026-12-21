@@ -1,0 +1,6 @@
+videos/
+data/items_cdn/
+out/
+__pycache__/
+*.mp4
+*.part

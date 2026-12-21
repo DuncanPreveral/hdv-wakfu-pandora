@@ -1,0 +1,206 @@
+# HDV Wakfu — suivi des prix
+
+Site web statique, gratuit, qui montre les prix de l'hôtel de vente (HDV) de WAKFU
+et leur évolution dans le temps. Les prix sont relevés à partir d'**enregistrements
+d'écran** faits à la main par le propriétaire du projet (Duncan). Le site est destiné
+à un petit groupe d'amis et hébergé sur **GitHub Pages**.
+
+Langue du projet : **français** (interface, commentaires, messages de commit).
+
+## Objectif
+
+1. Transformer une vidéo de l'HDV en un relevé daté (JSON) de façon fiable.
+2. Afficher sur le site, pour chaque objet : son icône, son prix le plus bas, ses offres
+   présentées comme dans l'HDV, et une courbe de l'évolution de son prix.
+3. Publier le site gratuitement, et rendre l'ajout d'un relevé aussi simple
+   qu'une commande, suivie d'un `git push`.
+
+## Règles à ne jamais enfreindre
+
+- **Aucune interaction avec le jeu.** Pas de bot, de macro, de clic automatique, de lecture
+  de la mémoire du client ou d'interception réseau. Les données viennent uniquement de
+  vidéos enregistrées pendant que Duncan parcourt l'HDV à la main. C'est ce qui garde
+  le projet dans le cadre des CGU d'Ankama.
+- Pas d'utilisation de l'API d'authentification d'Ankama (`haapi.ankama.com`) ni d'aucun
+  identifiant de compte.
+- Aucune fonctionnalité liée à la vente de kamas contre de l'argent réel.
+- Le site affiche une mention « WAKFU est une marque d'Ankama ; site non officiel ».
+- Les données officielles du CDN Ankama (voir plus bas) sont soumises à un contrat
+  de licence publié sur le forum officiel. Le relire avant toute redistribution des
+  fichiers du CDN (les copier dans le dépôt, par exemple).
+- Ne jamais inventer une valeur. Une ligne illisible est signalée et laissée vide,
+  sans prix deviné.
+
+## Structure du dépôt
+
+```
+CLAUDE.md
+config.json                 # coordonnées de capture (à créer, voir Tâches)
+data/
+  releves/                  # 1 fichier JSON par relevé, jamais modifié après validation
+    2026-12-21_equipements-legendaire-156-170.json
+  items_cdn/                # cache local des JSON officiels Ankama (ignoré par git)
+videos/                     # vidéos brutes (ignorées par git, trop lourdes)
+tools/
+  detect_pages.py           # prototype : pages stables + découpe des icônes
+docs/                       # ce que GitHub Pages sert
+  index.html
+  data.json                 # agrégat de tous les relevés, généré
+  icons.jpg                 # planche d'icônes, générée
+```
+
+## Format d'un relevé (`data/releves/*.json`)
+
+```json
+{
+  "date": "2026-12-21",
+  "recherche": "equipements-legendaire-156-170",
+  "filtres": {"type": "Équipements", "rarete": "Légendaire",
+              "niveau_min": 156, "niveau_max": 170, "tri": "Les moins chers"},
+  "total_affiche": 254,
+  "pages": 29,
+  "offres": [{"page": 1, "nom": "Porte-bonheur Patapoutre épanoui",
+              "niveau": 170, "quantite": 1, "prix": 15000000}]
+}
+```
+
+- `recherche` identifie une recherche HDV donnée. Une courbe n'a de sens qu'entre
+  relevés de la **même** recherche.
+- `prix` est le prix affiché dans l'HDV, en kamas, sans séparateur. On ne sait pas
+  encore s'il s'agit du prix unitaire ou du prix du lot quand `quantite > 1` : ne pas
+  calculer de prix unitaire tant que ce n'est pas vérifié en jeu.
+
+## Format actuel de `docs/data.json` (lu par `docs/index.html`)
+
+```json
+{"cols": 15, "size": 48, "items": ["nom 0", "nom 1"],
+ "releves": [{"date": "2026-12-21", "filtre": "Équipements · Légendaire · Niv. 156–170",
+              "offres": [[index_item, niveau, quantite, prix]]}]}
+```
+
+- `items[i]` est un nom d'objet. Son icône est la case `i` de `icons.jpg`, une planche
+  de `cols` colonnes de cases de `size`×`size` px.
+- Champs ajoutés par `tools/build_site.py` : `"cdn": "1.94.3.65"` (version du cache CDN)
+  et `"fiches"`, parallèle à `items` : `{"id", "gfx", "type", "stats": ["272 PV", …],
+  "caches": n}` (ou `null` si aucune correspondance unique). `caches` compte les effets
+  dont le gabarit n'est pas encore traduit (action 39 pour l'instant) : ils ne sont pas
+  affichés plutôt que devinés. Un champ optionnel `"icones"` (adresse de base, suivie de
+  `gfx` + `.png`) active les icônes officielles ; absent, la page garde `icons.jpg`.
+- `stats` et `caches` ne sont écrits qu'avec `python tools/build_site.py --avec-stats`.
+  Par défaut, ils sont absents (décision du 21/12/2026) : `docs/` est public, et la
+  licence du CDN n'a pas encore été vérifiée. Sans `stats`, la page masque la section
+  « Caractéristiques » et l'infobulle.
+- Correspondance nom → objet CDN : nom français + niveau + rareté du filtre
+  (Légendaire = `rarity` 4). Le nom seul ne suffit pas : beaucoup d'objets existent
+  en Mythique et en Légendaire sous le même nom.
+- La page calcule toute seule le prix mini par relevé et la variation entre deux relevés.
+
+## Pipeline vidéo → relevé
+
+La vidéo est une capture de la **fenêtre de l'HDV seule**, qui passe d'une page à la
+suivante à un rythme d'environ une seconde par page.
+
+1. **Détection des pages** (`tools/detect_pages.py`) : on compare la zone des lignes
+   d'une image à la suivante. Un segment stable d'au moins 4 images correspond à une
+   page, et on garde l'image du milieu.
+2. **Lecture des lignes** par OCR. Tesseract (`fra`) ou EasyOCR : en choisir un,
+   l'essayer sur la vidéo de référence et noter le résultat ici. Chaque page a
+   9 lignes (la dernière peut en avoir moins). Colonnes à lire : nom, niveau,
+   quantité, prix. Lire aussi le numéro « Page X / N » et le total « N Objets ».
+3. **Correction des noms** : rapprocher chaque nom lu de la liste officielle des noms
+   français de `items.json` (CDN), par correspondance approximative. Signaler tout
+   nom dont la correspondance est faible.
+4. **Contrôles obligatoires avant d'enregistrer un relevé** :
+   - le nombre de lignes lues est égal au total « N Objets » affiché ;
+   - les numéros de page vont de 1 à N, sans trou ni doublon ;
+   - les prix respectent l'ordre de tri affiché d'une ligne à l'autre, pages comprises
+     (sur la vidéo de référence ils décroissent ; vérifier le sens sur chaque vidéo) ;
+   - les prix sont des entiers positifs.
+   Si un contrôle échoue, ne rien écrire et afficher les lignes en cause.
+5. **Icônes** : découpées dans l'image de la page, à gauche de chaque ligne.
+   La quantité est incrustée dans l'icône, c'est normal.
+6. **Génération du site** : un script `tools/build_site.py` (à écrire) relit tous les
+   relevés et régénère `docs/data.json` et `docs/icons.jpg`.
+
+### Coordonnées (pour une capture de 1276×950)
+
+| Élément | Position |
+|---|---|
+| Zone des lignes | y 345→890, x 380→1255 |
+| Centre de la ligne 1, puis pas | y = 378, puis +60 par ligne |
+| Icône | x 387→439, centre de ligne ±25 px |
+| Nom | x ≈ 445→715 |
+| Niveau | x ≈ 715→770 |
+| Quantité | x ≈ 960→1050 |
+| Prix | x ≈ 1040→1185 |
+| « Page X / N » | y ≈ 900→935, x ≈ 1070→1180 |
+| « N Objets » | y ≈ 235→265, x ≈ 378→500 |
+
+Ces valeurs changent si la fenêtre a une autre taille. Les sortir dans `config.json`,
+ou mieux, détecter la fenêtre automatiquement.
+
+## Données officielles Ankama (CDN)
+
+- Version actuelle : `https://wakfu.cdn.ankama.com/gamedata/config.json` → `{"version": "…"}`
+- Fichiers : `https://wakfu.cdn.ankama.com/gamedata/{version}/{type}.json`
+  (types documentés : `items`, `actions`, `equipmentItemTypes`, `itemProperties`, `states`).
+- Ankama demande de **télécharger les fichiers une fois et de les garder en cache**,
+  sans interroger le CDN à chaque utilisation. `items.json` dépasse 20 Mo : il n'est
+  jamais chargé par le site, seulement par les scripts, depuis `data/items_cdn/`.
+- Utilité : corriger les noms lus par l'OCR, et ajouter l'ID officiel, le type et
+  le niveau de chaque objet.
+- Icônes officielles : `https://static.ankama.com/wakfu/portal/game/item/{64|115}/{gfxId}.png`
+  existe (vérifié le 21/12/2026), mais le serveur répond **403 quand la page vient d'un
+  autre site** (contrôle du Referer). Ne pas contourner ce blocage (`referrerpolicy`,
+  proxy…). Les seules options propres : copier les icônes dans le dépôt après avoir vérifié
+  la licence, ou garder les icônes découpées.
+
+## Le site
+
+- 100 % statique : HTML, CSS et JS sans framework ni étape de build, aucun serveur.
+  Tout ce que le site affiche vient de `data.json` et `icons.jpg`.
+- Thème sombre aux tons sarcelle, inspiré de la fenêtre de l'HDV.
+  Polices Alegreya (titres) et Nunito Sans (texte).
+- Doit rester lisible sur téléphone, car les amis le consulteront surtout depuis
+  leur mobile.
+- Échapper tout texte venant des données avant de l'insérer dans le HTML.
+
+## Hébergement (GitHub Pages)
+
+1. Dépôt GitHub public, par exemple `hdv-wakfu`.
+2. Settings → Pages → Source « Deploy from a branch », branche `main`, dossier `/docs`
+   (GitHub Pages ne propose que `/` ou `/docs` : le site est donc dans `docs/`).
+3. Le site est en ligne sur `https://<pseudo>.github.io/hdv-wakfu/`.
+4. `.gitignore` : `videos/`, `data/items_cdn/`, fichiers temporaires d'extraction.
+
+## Commandes cibles
+
+```
+python tools/maj_cdn.py        # rare : 1 requête si la version est déjà en cache
+python tools/releve.py videos/xxx.mp4 --date 2026-12-28 --recherche equipements-legendaire-156-170
+python tools/build_site.py
+git add data docs && git commit -m "Relevé du 28/12" && git push
+```
+
+## Tâches, dans l'ordre
+
+1. Créer `.gitignore`, `config.json` et le dépôt GitHub, puis mettre le site en ligne
+   tel quel.
+2. Écrire `tools/releve.py` (détection des pages + OCR + contrôles + écriture du JSON).
+   Le valider sur la vidéo du 21/12 : il doit retrouver exactement les 254 lignes
+   de `data/releves/2026-12-21_…json`, qui a été vérifié ligne par ligne.
+3. Écrire `tools/build_site.py`, qui doit reproduire `docs/data.json` à l'identique
+   à partir du seul relevé existant.
+4. Gérer plusieurs recherches (une par catégorie HDV) : sélecteur sur le site, et
+   courbes calculées par recherche.
+5. Ajouter au site les ID et types officiels venant du CDN.
+6. Plus tard, si utile : une icône par fichier plutôt qu'une planche, pour éviter
+   de tout régénérer quand un nouvel objet apparaît.
+
+## Manière de travailler
+
+- Avant de modifier le pipeline, le relancer sur la vidéo de référence et comparer
+  le résultat au relevé du 21/12.
+- Ne jamais modifier un relevé validé dans `data/releves/`. Une correction passe
+  par un nouveau fichier ou par un commit explicite qui dit ce qui a changé.
+- Commits courts, en français.

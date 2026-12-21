@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HDV Wakfu — suivi des prix</title>
+<meta name="claude:search" content="Tableau de suivi des prix de l'hôtel de vente du jeu Wakfu, relevés à partir d'enregistrements d'écran. On cherche un objet, on voit ses offres comme dans l'HDV et la courbe de son prix le plus bas d'un relevé à l'autre. Interface sombre aux tons sarcelle inspirée de la fenêtre du jeu. Aussi : tracker de prix, cotes HDV, market tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#12181c;--panel:#1b2328;--row:#212a30;--row2:#1d252a;--line:#2c373e;--ink:#eef2f1;--mut:#9aa8ad;--teal:#1f6f78;--teal2:#2b8f99;--gold:#e7c873;--up:#e8705a;--down:#6fd39a}
+:root[data-theme=light]{color-scheme:light;--bg:#eef2f1;--panel:#fff;--row:#f6f8f8;--row2:#edf1f1;--line:#d5dddf;--ink:#152024;--mut:#5d6c71;--gold:#9a6f00;--up:#c2412a;--down:#1d8a4e}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Alegreya,Georgia,serif;line-height:1.05;margin:0}
+.ico{width:48px;height:48px;flex:none;border-radius:6px;background:#000 url(icons.jpg) no-repeat;border:1px solid #4d6b2c;position:relative;overflow:hidden}
+.ico img{position:absolute;inset:2px;width:42px;height:42px;opacity:0}
+.ico.cdn{background:radial-gradient(circle at 50% 40%,#2a3a3f,#0d1417)}
+.ico.cdn img{opacity:1}
+.k{font-variant-numeric:tabular-nums;white-space:nowrap}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:linear-gradient(135deg,#17565e,#2a8c95 60%,#1f6f78);color:#fff;padding:26px 0 22px}
+header h1{font-size:clamp(32px,5vw,48px)}
+header p{margin:6px 0 0;color:#d6ecee}
+.figs{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:18px}
+.figs b{display:block;font:800 28px Alegreya,serif;color:#fff}
+.figs span{font-size:14px;color:#cfe7ea}
+</style>
+<header><div class="wrap">
+<h1>Hôtel de vente — suivi des prix</h1>
+<p id="sub">Chargement du relevé…</p>
+<div class="figs" id="figs"></div>
+</div></header>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;padding-block:20px 40px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.tools{display:flex;gap:8px;padding:12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tools input,.tools select{font:inherit;font-size:16px;height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--row);color:var(--ink)}
+.tools input{flex:1 1 200px}
+.tools :focus-visible,.it:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#list{max-height:72vh;overflow-y:auto}
+.it{display:flex;align-items:center;gap:12px;width:100%;padding:8px 12px;border:0;border-bottom:1px solid var(--line);background:var(--row);color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:64px}
+.it:nth-child(even){background:var(--row2)}
+.it[aria-current=true]{background:color-mix(in srgb,var(--teal) 35%,var(--row));box-shadow:inset 3px 0 var(--gold)}
+.it .n{flex:1;font-weight:700}
+.it small{display:block;color:var(--mut);font-weight:400}
+.it .k{font-weight:700}
+.cnt{padding:8px 12px;color:var(--mut);font-size:14px}
+</style>
+<main class="wrap">
+<section class="box" aria-label="Liste des objets">
+<div class="tools">
+<input id="q" type="search" placeholder="Rechercher un objet" aria-label="Rechercher un objet">
+<select id="sort" aria-label="Trier">
+<option value="pd">Prix mini décroissant</option>
+<option value="pa">Prix mini croissant</option>
+<option value="nm">Nom (A→Z)</option>
+<option value="of">Nombre d'offres</option>
+</select>
+</div>
+<div class="cnt" id="cnt"></div>
+<div id="list"></div>
+</section>
+
+<style>
+#det{padding:20px}
+.top{display:flex;gap:16px;align-items:center}
+.top .ico{transform:scale(1.5);transform-origin:left center;margin-right:24px}
+.top h2{font-size:clamp(26px,3.4vw,36px)}
+.price{display:flex;flex-wrap:wrap;gap:8px 28px;margin:16px 0 6px}
+.price b{font:800 32px Alegreya,serif;color:var(--gold)}
+.price span{display:block;font-size:14px;color:var(--mut)}
+.chg.up{color:var(--up)}.chg.down{color:var(--down)}
+h3{font-size:15px;color:var(--mut);margin:22px 0 8px;font-weight:700}
+#chart{width:100%;height:240px;display:block}
+.note{font-size:14px;color:var(--mut);margin:6px 0 0}
+table{width:100%;border-collapse:collapse}
+th{font-size:14px;color:var(--mut);text-align:left;font-weight:600;padding:6px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line)}
+tr:nth-child(even) td{background:var(--row2)}
+.r{text-align:right}
+.stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:4px 16px}
+.stats li{padding:3px 0;border-bottom:1px dashed var(--line);font-variant-numeric:tabular-nums}
+#tip{position:fixed;z-index:10;width:280px;padding:12px 14px;border-radius:10px;background:var(--panel);border:1px solid var(--teal2);box-shadow:0 10px 30px #0008;pointer-events:none;font-size:14px}
+#tip[hidden]{display:none}
+#tip b{display:block;font:700 18px Alegreya,serif}
+#tip .stats{grid-template-columns:1fr;margin-top:8px}
+#tip .stats li{padding:1px 0}
+</style>
+<section class="box" id="det" aria-live="polite">
+<div class="top"><div class="ico" id="dIco"></div><div><h2 id="dName"></h2><div id="dMeta" class="note"></div></div></div>
+<div class="price" id="dPrice"></div>
+<h3>Évolution du prix le plus bas</h3>
+<svg id="chart" role="img" aria-label="Courbe du prix mini par relevé"></svg>
+<p class="note" id="cNote"></p>
+<h3 id="oTitle">Offres du dernier relevé</h3>
+<table><thead><tr><th>Quantité</th><th class="r">Prix</th><th class="r">Écart au mini</th></tr></thead><tbody id="offers"></tbody></table>
+<div id="sStats" hidden><h3>Caractéristiques</h3>
+<div id="dStats"></div></div>
+</section>
+</main>
+<div id="tip" hidden role="tooltip"></div>
+
+<style>
+footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--mut);font-size:14px}
+</style>
+<footer><div class="wrap">Données lues sur des enregistrements d'écran de l'hôtel de vente. Chaque nouvel enregistrement ajoute un point à la courbe de chaque objet. <span id="cdnv"></span>WAKFU est une marque d'Ankama ; site non officiel.</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString('fr-FR').replace(/\u202f/g,'\u00a0');
+const short=n=>n>=1e6?(n/1e6).toLocaleString('fr-FR',{maximumFractionDigits:2})+' M':n>=1e3?(n/1e3).toLocaleString('fr-FR',{maximumFractionDigits:1})+' k':String(Math.round(n));
+const dfmt=d=>new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
+let D,stats=[],sel=null,hasStats=false;
+
+// Icône officielle (D.icones + gfxId + '.png') si data.json donne une adresse d'icônes ;
+// la case de icons.jpg reste en dessous et redevient visible si l'image ne charge pas.
+// static.ankama.com refuse les requêtes venant d'un autre site (403 selon le Referer) :
+// D.icones reste donc absent tant qu'une source autorisée n'est pas choisie.
+const fiche=i=>D.fiches?.[i]||null;
+function sprite(el,i){
+  const c=D.cols,s=D.size;el.style.backgroundPosition=`-${(i%c)*s}px -${Math.floor(i/c)*s}px`;
+  el.classList.remove('cdn');el.replaceChildren();
+  const f=fiche(i);
+  if(D.icones&&f&&Number.isInteger(f.gfx)){
+    const img=new Image();img.alt='';img.loading='lazy';img.decoding='async';
+    img.onload=()=>el.classList.add('cdn');img.onerror=()=>img.remove();
+    img.src=D.icones+f.gfx+'.png';el.append(img);
+  }
+}
+function statsHtml(i){
+  const f=fiche(i);
+  if(!f)return '<p class="note">Fiche officielle introuvable pour cet objet.</p>';
+  const li=f.stats.map(t=>`<li>${esc(t)}</li>`).join('');
+  return (li?`<ul class="stats">${li}</ul>`:'<p class="note">Aucune caractéristique.</p>')+(f.caches?`<p class="note">${f.caches} effet${f.caches>1?'s':''} non affiché${f.caches>1?'s':''} (format pas encore géré).</p>`:'');
+}
+
+function build(){
+  const R=D.releves, last=R[R.length-1];
+  stats=D.items.map((name,id)=>{
+    const hist=R.map(r=>{const o=r.offres.filter(x=>x[0]===id);return o.length?{date:r.date,min:Math.min(...o.map(x=>x[3])),n:o.length}:null}).filter(Boolean);
+    const cur=last.offres.filter(x=>x[0]===id).sort((a,b)=>a[3]-b[3]);
+    return {id,name,hist,cur,min:cur.length?cur[0][3]:null,lvl:cur[0]?.[1]};
+  }).filter(s=>s.hist.length);
+  $('sub').textContent=`Dernier relevé : ${dfmt(last.date)} · ${last.filtre}`;
+  $('figs').innerHTML=[[fmt(last.offres.length),'offres relevées'],[fmt(stats.filter(s=>s.cur.length).length),'objets différents'],[R.length,R.length>1?'relevés':'relevé'],[fmt(Math.max(...last.offres.map(x=>x[3])))+' ₭','offre la plus chère']]
+    .map(([a,b])=>`<div><b class="k">${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
+}
+
+function list(){
+  const q=$('q').value.trim().toLowerCase(), so=$('sort').value;
+  let L=stats.filter(s=>s.cur.length&&s.name.toLowerCase().includes(q));
+  const f={pd:(a,b)=>b.min-a.min,pa:(a,b)=>a.min-b.min,nm:(a,b)=>a.name.localeCompare(b.name,'fr'),of:(a,b)=>b.cur.length-a.cur.length||b.min-a.min}[so];
+  L.sort(f);
+  $('cnt').textContent=`${L.length} objet${L.length>1?'s':''}`;
+  $('list').innerHTML=L.map(s=>`<button class="it" data-id="${s.id}" aria-current="${s.id===sel}"><span class="ico" data-i="${s.id}"></span><span class="n">${esc(s.name)}<small>${s.cur.length} offre${s.cur.length>1?'s':''} · niv. ${s.lvl}</small></span><span class="k">${fmt(s.min)} ₭</span></button>`).join('');
+  document.querySelectorAll('#list .ico').forEach(e=>sprite(e,+e.dataset.i));
+  if(sel===null&&L.length)show(L[0].id);
+}
+
+function show(id){
+  sel=id; const s=stats.find(x=>x.id===id); if(!s)return;
+  document.querySelectorAll('.it').forEach(b=>b.setAttribute('aria-current',+b.dataset.id===id));
+  sprite($('dIco'),id);
+  $('dName').textContent=s.name;
+  const f=fiche(id);
+  $('dMeta').textContent=`${f?.type?f.type+' · ':''}Niveau ${s.lvl} · ${s.cur.length} offre${s.cur.length>1?'s':''} au dernier relevé`;
+  if(hasStats)$('dStats').innerHTML=statsHtml(id);
+  const h=s.hist, p=h.length>1?h[h.length-2]:null;
+  let chg='';
+  if(p){const d=(s.min-p.min)/p.min*100;chg=`<div><b class="k chg ${d>0?'up':d<0?'down':''}">${d>0?'+':''}${d.toFixed(1).replace('.',',')} %</b><span>depuis le ${dfmt(p.date)}</span></div>`}
+  const qty=s.cur.reduce((a,x)=>a+x[2],0);
+  $('dPrice').innerHTML=`<div><b class="k">${fmt(s.min)} ₭</b><span>prix le plus bas</span></div>${chg}<div><b class="k" style="color:var(--ink)">${qty}</b><span>exemplaire${qty>1?'s':''} en vente</span></div>`;
+  $('offers').innerHTML=s.cur.map(x=>`<tr><td>${x[2]}</td><td class="r k">${fmt(x[3])} ₭</td><td class="r k">${x[3]===s.min?'—':'+'+fmt(x[3]-s.min)+' ₭'}</td></tr>`).join('');
+  draw();
+}
+
+function draw(){
+  const svg=$('chart'), s=stats.find(x=>x.id===sel); if(!s)return;
+  const W=svg.clientWidth||600, H=240, pl=70, pr=16, pt=16, pb=34, h=s.hist;
+  const vs=h.map(x=>x.min), lo=Math.min(...vs)*0.9, hi=Math.max(...vs)*1.1||1;
+  const X=i=>h.length===1?(pl+W-pr)/2:pl+i*(W-pl-pr)/(h.length-1);
+  const Y=v=>pt+(hi-v)/(hi-lo||1)*(H-pt-pb);
+  const ticks=[lo,(lo+hi)/2,hi];
+  let g=ticks.map(t=>`<line x1="${pl}" x2="${W-pr}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${pl-8}" y="${Y(t)+4}" text-anchor="end" fill="var(--mut)" font-size="12">${esc(short(t))}</text>`).join('');
+  const pts=h.map((x,i)=>`${X(i)},${Y(x.min)}`).join(' ');
+  g+=h.length>1?`<polyline points="${pts}" fill="none" stroke="var(--gold)" stroke-width="2.5"/>`:'';
+  const step=Math.ceil(h.length/Math.max(1,Math.floor((W-pl)/90)));
+  g+=h.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x.min)}" r="5" fill="var(--gold)"><title>${esc(dfmt(x.date))} : ${esc(fmt(x.min))} kamas</title></circle>${i%step===0||i===h.length-1?`<text x="${X(i)}" y="${H-10}" text-anchor="middle" fill="var(--mut)" font-size="12">${esc(dfmt(x.date))}</text>`:''}`).join('');
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.innerHTML=g;
+  $('cNote').textContent=h.length>1?`${h.length} relevés, du ${dfmt(h[0].date)} au ${dfmt(h[h.length-1].date)}.`:'Un seul relevé pour l\'instant : la courbe se dessinera dès le prochain enregistrement.';
+}
+
+$('list').addEventListener('click',e=>{const b=e.target.closest('.it');if(b)show(+b.dataset.id)});
+// Infobulle au survol (souris seulement : sur mobile, les caractéristiques sont dans la fiche).
+const tip=$('tip');
+function place(b){
+  const r=b.getBoundingClientRect(), w=tip.offsetWidth, h=tip.offsetHeight;
+  let x=r.right+10; if(x+w>innerWidth-8)x=Math.max(8,r.left+60);
+  let y=Math.min(r.top,innerHeight-h-8); y=Math.max(8,y);
+  tip.style.left=x+'px'; tip.style.top=y+'px';
+}
+$('list').addEventListener('pointerover',e=>{
+  if(e.pointerType!=='mouse'||!hasStats)return;
+  const b=e.target.closest('.it'); if(!b||b.contains(e.relatedTarget))return;
+  const i=+b.dataset.id, s=stats.find(x=>x.id===i), f=fiche(i);
+  tip.innerHTML=`<b>${esc(s.name)}</b><span class="note">${esc([f?.type,'niv. '+s.lvl].filter(Boolean).join(' · '))}</span>${statsHtml(i)}`;
+  tip.hidden=false; place(b);
+});
+$('list').addEventListener('pointerout',e=>{const b=e.target.closest('.it');if(b&&!b.contains(e.relatedTarget))tip.hidden=true});
+$('list').addEventListener('scroll',()=>tip.hidden=true,{passive:true});
+$('q').addEventListener('input',list);
+$('sort').addEventListener('change',list);
+const ro=new ResizeObserver(draw); ro.observe($('chart'));
+addEventListener('claude:export',e=>e.detail.setRows('#list',stats.filter(s=>s.cur.length).map(s=>({'Objet':s.name,'Prix mini (kamas)':s.min,'Offres':s.cur.length}))));
+fetch('data.json').then(r=>r.json()).then(d=>{
+  D=d; hasStats=!!d.fiches?.some(f=>f?.stats);
+  $('sStats').hidden=!hasStats;
+  if(d.cdn)$('cdnv').textContent=`${hasStats?'Types et caractéristiques':'Types d\'objets'} : données officielles d'Ankama (version ${d.cdn}). `;
+  build();list();
+}).catch(()=>{$('sub').textContent='Impossible de charger les données.'});
+}
+</script>
+</body>
+</html>
