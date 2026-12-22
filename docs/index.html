@@ -64,7 +64,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;
 <option value="pd">Prix mini décroissant</option>
 <option value="pa">Prix mini croissant</option>
 <option value="nm">Nom (A→Z)</option>
-<option value="of">Nombre d'offres</option>
+<option value="of">Nombre d'offres (plus → moins)</option>
+<option value="oa">Nombre d'offres (moins → plus)</option>
 </select>
 </div>
 <div class="cnt" id="cnt"></div>
@@ -164,7 +165,9 @@ function build(){
 function list(){
   const q=$('q').value.trim().toLowerCase(), so=$('sort').value;
   let L=stats.filter(s=>s.cur.length&&s.name.toLowerCase().includes(q));
-  const f={pd:(a,b)=>b.min-a.min,pa:(a,b)=>a.min-b.min,nm:(a,b)=>a.name.localeCompare(b.name,'fr'),of:(a,b)=>b.cur.length-a.cur.length||b.min-a.min}[so];
+  // À nombre d'offres égal, ordre alphabétique : un départage par prix ferait croire à un tri par prix.
+  const nm=(a,b)=>a.name.localeCompare(b.name,'fr');
+  const f={pd:(a,b)=>b.min-a.min,pa:(a,b)=>a.min-b.min,nm,of:(a,b)=>b.cur.length-a.cur.length||nm(a,b),oa:(a,b)=>a.cur.length-b.cur.length||nm(a,b)}[so];
   L.sort(f);
   $('cnt').textContent=`${L.length} objet${L.length>1?'s':''}`;
   $('list').innerHTML=L.map(s=>`<button class="it" data-id="${s.id}" aria-current="${s.id===sel}"><span class="ico" data-i="${s.id}"></span><span class="n">${esc(s.name)}<small>${s.cur.length} offre${s.cur.length>1?'s':''} · niv. ${s.lvl}</small></span><span class="k">${fmt(s.min)} ₭</span></button>`).join('');
