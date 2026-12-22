@@ -1,0 +1,1779 @@
+{
+ "date": "2026-12-22",
+ "recherche": "equipements-legendaire-156-170",
+ "filtres": {
+  "type": "Équipements",
+  "rarete": "Légendaire",
+  "niveau_min": 156,
+  "niveau_max": 170,
+  "tri": "Les moins chers"
+ },
+ "total_affiche": 252,
+ "pages": 28,
+ "offres": [
+  {
+   "page": 1,
+   "nom": "Porte-bonheur Patapoutre épanoui",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 15000000
+  },
+  {
+   "page": 1,
+   "nom": "Porte-bonheur Hulor épanoui",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 9000000
+  },
+  {
+   "page": 1,
+   "nom": "Porte-bonheur Xélot épanoui",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 8999999
+  },
+  {
+   "page": 1,
+   "nom": "Emblème Pourpre II",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 1199993
+  },
+  {
+   "page": 1,
+   "nom": "Soeur d'âme",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 899000
+  },
+  {
+   "page": 1,
+   "nom": "L'Hextatique",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 850000
+  },
+  {
+   "page": 1,
+   "nom": "L'Hextatique",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 849999
+  },
+  {
+   "page": 1,
+   "nom": "Epée Riktus en Bois",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 799999
+  },
+  {
+   "page": 1,
+   "nom": "L'Égérie",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 799998
+  },
+  {
+   "page": 2,
+   "nom": "Epée Riktus en Bois",
+   "niveau": 170,
+   "quantite": 2,
+   "prix": 799000
+  },
+  {
+   "page": 2,
+   "nom": "Archiemblème - Capuchino l'énergisant",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 749999
+  },
+  {
+   "page": 2,
+   "nom": "Gri-gri Primitif",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 699000
+  },
+  {
+   "page": 2,
+   "nom": "Zoreloge",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 676999
+  },
+  {
+   "page": 2,
+   "nom": "Epaulettes Paradoxales",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 629000
+  },
+  {
+   "page": 2,
+   "nom": "Jonc Tueux",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 619000
+  },
+  {
+   "page": 2,
+   "nom": "Emblème Pourpre IV",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 599993
+  },
+  {
+   "page": 2,
+   "nom": "Archiemblème - Rouflaket le Gentleman",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 598949
+  },
+  {
+   "page": 2,
+   "nom": "Epée Riktus Elite",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 509998
+  },
+  {
+   "page": 3,
+   "nom": "La Victorine",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 499999
+  },
+  {
+   "page": 3,
+   "nom": "Le Seum",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 499999
+  },
+  {
+   "page": 3,
+   "nom": "Mauvais Yeux",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 499998
+  },
+  {
+   "page": 3,
+   "nom": "La Broche Céleste",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 499000
+  },
+  {
+   "page": 3,
+   "nom": "Emblème du Corbeau Blanc",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 450000
+  },
+  {
+   "page": 3,
+   "nom": "Emblème Pourpre III",
+   "niveau": 170,
+   "quantite": 2,
+   "prix": 450000
+  },
+  {
+   "page": 3,
+   "nom": "Epaulières du Seigneur Khornu",
+   "niveau": 170,
+   "quantite": 2,
+   "prix": 450000
+  },
+  {
+   "page": 3,
+   "nom": "Bottes de Passage",
+   "niveau": 170,
+   "quantite": 2,
+   "prix": 449986
+  },
+  {
+   "page": 3,
+   "nom": "Emblème du Corbeau Noir",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 449000
+  },
+  {
+   "page": 4,
+   "nom": "Sinistrano",
+   "niveau": 170,
+   "quantite": 2,
+   "prix": 429000
+  },
+  {
+   "page": 4,
+   "nom": "L'Anquaran",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 400000
+  },
+  {
+   "page": 4,
+   "nom": "Epée de Pym le Pieu",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 400000
+  },
+  {
+   "page": 4,
+   "nom": "Archiemblème - Rib'Eri le Routourneur",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 399997
+  },
+  {
+   "page": 4,
+   "nom": "Emblème Pourpre I",
+   "niveau": 170,
+   "quantite": 3,
+   "prix": 393998
+  },
+  {
+   "page": 4,
+   "nom": "Emblème Pourpre I",
+   "niveau": 170,
+   "quantite": 2,
+   "prix": 393997
+  },
+  {
+   "page": 4,
+   "nom": "Dora Borette",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 350000
+  },
+  {
+   "page": 4,
+   "nom": "Dora Borette",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 349999
+  },
+  {
+   "page": 4,
+   "nom": "L'Unif",
+   "niveau": 170,
+   "quantite": 3,
+   "prix": 333332
+  },
+  {
+   "page": 5,
+   "nom": "Ceinture de Gunsho",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 323998
+  },
+  {
+   "page": 5,
+   "nom": "Ceinture de Gunsho",
+   "niveau": 170,
+   "quantite": 2,
+   "prix": 323997
+  },
+  {
+   "page": 5,
+   "nom": "La Tulipe",
+   "niveau": 170,
+   "quantite": 2,
+   "prix": 300000
+  },
+  {
+   "page": 5,
+   "nom": "Les Licots",
+   "niveau": 170,
+   "quantite": 4,
+   "prix": 299999
+  },
+  {
+   "page": 5,
+   "nom": "La Gaine",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 299888
+  },
+  {
+   "page": 5,
+   "nom": "Archiemblème - Soeur Soudeuse la Fondue",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 299666
+  },
+  {
+   "page": 5,
+   "nom": "La Boule",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 298000
+  },
+  {
+   "page": 5,
+   "nom": "La Boule",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 297999
+  },
+  {
+   "page": 5,
+   "nom": "L'Arbât",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 294000
+  },
+  {
+   "page": 6,
+   "nom": "Phéno-Tige",
+   "niveau": 170,
+   "quantite": 2,
+   "prix": 289996
+  },
+  {
+   "page": 6,
+   "nom": "Phéno-Tige",
+   "niveau": 170,
+   "quantite": 2,
+   "prix": 289994
+  },
+  {
+   "page": 6,
+   "nom": "Le Parbal",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 279999
+  },
+  {
+   "page": 6,
+   "nom": "Epée de Serre d'Acier",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 278888
+  },
+  {
+   "page": 6,
+   "nom": "Ceinture du Tot'",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 269999
+  },
+  {
+   "page": 6,
+   "nom": "Ceinture de Serre d'Acier",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 266664
+  },
+  {
+   "page": 6,
+   "nom": "Ceinture de Serre d'Acier",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 266661
+  },
+  {
+   "page": 6,
+   "nom": "Dague intemporelle",
+   "niveau": 170,
+   "quantite": 2,
+   "prix": 260000
+  },
+  {
+   "page": 6,
+   "nom": "Pèlerine au Sang",
+   "niveau": 170,
+   "quantite": 2,
+   "prix": 250000
+  },
+  {
+   "page": 7,
+   "nom": "L'Encrystée",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 250000
+  },
+  {
+   "page": 7,
+   "nom": "Arc Riktus Elite",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 249666
+  },
+  {
+   "page": 7,
+   "nom": "Archiemblème - L'Oiseau du Temps",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 249554
+  },
+  {
+   "page": 7,
+   "nom": "Epée brisée",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 229999
+  },
+  {
+   "page": 7,
+   "nom": "Cape Canaverale",
+   "niveau": 170,
+   "quantite": 4,
+   "prix": 220000
+  },
+  {
+   "page": 7,
+   "nom": "Heaumémorial",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 200000
+  },
+  {
+   "page": 7,
+   "nom": "La Lourde",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 200000
+  },
+  {
+   "page": 7,
+   "nom": "Frère d'âme",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 199999
+  },
+  {
+   "page": 7,
+   "nom": "Plastron du Démineur",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 199999
+  },
+  {
+   "page": 8,
+   "nom": "Epée Traîtrise",
+   "niveau": 170,
+   "quantite": 4,
+   "prix": 199999
+  },
+  {
+   "page": 8,
+   "nom": "Baudrier de l'artificier",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 199999
+  },
+  {
+   "page": 8,
+   "nom": "Anneau du Palableu",
+   "niveau": 170,
+   "quantite": 7,
+   "prix": 199995
+  },
+  {
+   "page": 8,
+   "nom": "Cape de Serre d'Acier",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 199993
+  },
+  {
+   "page": 8,
+   "nom": "Plastron du Démineur",
+   "niveau": 170,
+   "quantite": 9,
+   "prix": 189999
+  },
+  {
+   "page": 8,
+   "nom": "Lorko Kasko",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 189989
+  },
+  {
+   "page": 8,
+   "nom": "Le Brise-Rois",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 189900
+  },
+  {
+   "page": 8,
+   "nom": "Le Misaine",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 180000
+  },
+  {
+   "page": 8,
+   "nom": "Epaulettes du Riktus masqué",
+   "niveau": 170,
+   "quantite": 2,
+   "prix": 175000
+  },
+  {
+   "page": 9,
+   "nom": "Anobeaujour",
+   "niveau": 170,
+   "quantite": 2,
+   "prix": 170000
+  },
+  {
+   "page": 9,
+   "nom": "La Doubeline",
+   "niveau": 170,
+   "quantite": 4,
+   "prix": 169999
+  },
+  {
+   "page": 9,
+   "nom": "Epaulettes du Riktus masqué",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 169998
+  },
+  {
+   "page": 9,
+   "nom": "La Doubeline",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 169998
+  },
+  {
+   "page": 9,
+   "nom": "Dague Deux-Lames",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 169997
+  },
+  {
+   "page": 9,
+   "nom": "Dague Deux-Lames",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 169995
+  },
+  {
+   "page": 9,
+   "nom": "Epauléteintes",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 168994
+  },
+  {
+   "page": 9,
+   "nom": "Amulette de Serre d'Acier",
+   "niveau": 170,
+   "quantite": 2,
+   "prix": 165000
+  },
+  {
+   "page": 9,
+   "nom": "Amulette de Serre d'Acier",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 164999
+  },
+  {
+   "page": 10,
+   "nom": "Lorko Botto",
+   "niveau": 170,
+   "quantite": 2,
+   "prix": 159999
+  },
+  {
+   "page": 10,
+   "nom": "La Lavemulette",
+   "niveau": 170,
+   "quantite": 5,
+   "prix": 159997
+  },
+  {
+   "page": 10,
+   "nom": "Le Pataplastron",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 156537
+  },
+  {
+   "page": 10,
+   "nom": "Plastron de Serre d'Acier",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 150000
+  },
+  {
+   "page": 10,
+   "nom": "Epée Millénaire",
+   "niveau": 170,
+   "quantite": 2,
+   "prix": 150000
+  },
+  {
+   "page": 10,
+   "nom": "Dague Deux-Lames",
+   "niveau": 170,
+   "quantite": 3,
+   "prix": 149999
+  },
+  {
+   "page": 10,
+   "nom": "Dague Deux-Lames",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 149998
+  },
+  {
+   "page": 10,
+   "nom": "Mamapoutrolettes",
+   "niveau": 170,
+   "quantite": 3,
+   "prix": 149997
+  },
+  {
+   "page": 10,
+   "nom": "Cotte Erisée",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 149995
+  },
+  {
+   "page": 11,
+   "nom": "L'Etreinte",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 149000
+  },
+  {
+   "page": 11,
+   "nom": "Archiemblème - Papapoutre le Rigide",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 147000
+  },
+  {
+   "page": 11,
+   "nom": "Plastron de Serre d'Acier",
+   "niveau": 170,
+   "quantite": 2,
+   "prix": 145650
+  },
+  {
+   "page": 11,
+   "nom": "Cotte Erisée",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 145554
+  },
+  {
+   "page": 11,
+   "nom": "Parchoh",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 145432
+  },
+  {
+   "page": 11,
+   "nom": "Parchoh",
+   "niveau": 170,
+   "quantite": 2,
+   "prix": 144998
+  },
+  {
+   "page": 11,
+   "nom": "Epée de Serre d'Acier",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 142999
+  },
+  {
+   "page": 11,
+   "nom": "Bouclier Riktus Elite",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 140000
+  },
+  {
+   "page": 11,
+   "nom": "Montrure",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 139999
+  },
+  {
+   "page": 12,
+   "nom": "Archiemblème - Rictus l'expressif",
+   "niveau": 170,
+   "quantite": 2,
+   "prix": 139886
+  },
+  {
+   "page": 12,
+   "nom": "Cape de Gunsho",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 134995
+  },
+  {
+   "page": 12,
+   "nom": "Epaulettes de Serre d'Acier",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 133998
+  },
+  {
+   "page": 12,
+   "nom": "Grèves du Chevalier Azur",
+   "niveau": 170,
+   "quantite": 3,
+   "prix": 133333
+  },
+  {
+   "page": 12,
+   "nom": "La Flèche du Temps",
+   "niveau": 170,
+   "quantite": 3,
+   "prix": 130000
+  },
+  {
+   "page": 12,
+   "nom": "Aiguille de Minuit",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 130000
+  },
+  {
+   "page": 12,
+   "nom": "Grèves du Chevalier Azur",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 129999
+  },
+  {
+   "page": 12,
+   "nom": "Anneau Minatrix",
+   "niveau": 170,
+   "quantite": 3,
+   "prix": 129999
+  },
+  {
+   "page": 12,
+   "nom": "La Griffue",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 129998
+  },
+  {
+   "page": 13,
+   "nom": "Ceinture au Logis",
+   "niveau": 170,
+   "quantite": 2,
+   "prix": 128999
+  },
+  {
+   "page": 13,
+   "nom": "La Maste",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 128500
+  },
+  {
+   "page": 13,
+   "nom": "Epaulettes Communes",
+   "niveau": 170,
+   "quantite": 2,
+   "prix": 127900
+  },
+  {
+   "page": 13,
+   "nom": "Bottes de Serre d'Acier",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 125000
+  },
+  {
+   "page": 13,
+   "nom": "Le Zerde",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 125000
+  },
+  {
+   "page": 13,
+   "nom": "Casque de Serre d'Acier",
+   "niveau": 170,
+   "quantite": 2,
+   "prix": 120000
+  },
+  {
+   "page": 13,
+   "nom": "Bottes de Serre d'Acier",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 119999
+  },
+  {
+   "page": 13,
+   "nom": "Ceincessante",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 119895
+  },
+  {
+   "page": 13,
+   "nom": "Porte-Etendard Riktus Elite",
+   "niveau": 170,
+   "quantite": 2,
+   "prix": 115000
+  },
+  {
+   "page": 14,
+   "nom": "Captualité",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 111111
+  },
+  {
+   "page": 14,
+   "nom": "L'Avé Cape",
+   "niveau": 170,
+   "quantite": 4,
+   "prix": 110000
+  },
+  {
+   "page": 14,
+   "nom": "Epaulettes Communes",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 108998
+  },
+  {
+   "page": 14,
+   "nom": "Plastron de cuir",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 107998
+  },
+  {
+   "page": 14,
+   "nom": "Les Hémocassins",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 100000
+  },
+  {
+   "page": 14,
+   "nom": "L'Avé Cape",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 99999
+  },
+  {
+   "page": 14,
+   "nom": "Savates Ranchées",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 99999
+  },
+  {
+   "page": 14,
+   "nom": "Les Croques",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 99999
+  },
+  {
+   "page": 14,
+   "nom": "Stalagmite Géante",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 99999
+  },
+  {
+   "page": 15,
+   "nom": "Souvenir",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 99998
+  },
+  {
+   "page": 15,
+   "nom": "Amulette Rageuse",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 99998
+  },
+  {
+   "page": 15,
+   "nom": "L'Eternelle",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 99996
+  },
+  {
+   "page": 15,
+   "nom": "Mamapoutrolettes",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 99996
+  },
+  {
+   "page": 15,
+   "nom": "La Brulette",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 99996
+  },
+  {
+   "page": 15,
+   "nom": "Amulette de Gunsho",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 96999
+  },
+  {
+   "page": 15,
+   "nom": "Ceinture Mate-moi",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 94997
+  },
+  {
+   "page": 15,
+   "nom": "Carte des Merveilles",
+   "niveau": 170,
+   "quantite": 2,
+   "prix": 91891
+  },
+  {
+   "page": 15,
+   "nom": "Epaulettes Moïde",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 91400
+  },
+  {
+   "page": 16,
+   "nom": "Amulette Rageuse",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 89999
+  },
+  {
+   "page": 16,
+   "nom": "La Capapoutre",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 89899
+  },
+  {
+   "page": 16,
+   "nom": "Dague de Karne",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 88999
+  },
+  {
+   "page": 16,
+   "nom": "Epaulettes Moïde",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 88997
+  },
+  {
+   "page": 16,
+   "nom": "Mémoire",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 87998
+  },
+  {
+   "page": 16,
+   "nom": "Lien Fraternel",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 87109
+  },
+  {
+   "page": 16,
+   "nom": "Lien Fraternel",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 87000
+  },
+  {
+   "page": 16,
+   "nom": "Manteau du Chevalier Azur",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 85000
+  },
+  {
+   "page": 16,
+   "nom": "Ceinturon Classique",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 84900
+  },
+  {
+   "page": 17,
+   "nom": "La Capapoutre",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 83500
+  },
+  {
+   "page": 17,
+   "nom": "Ceintoujours à jour",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 82998
+  },
+  {
+   "page": 17,
+   "nom": "Dague des nouveaux Anciens",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 80000
+  },
+  {
+   "page": 17,
+   "nom": "Ceinturon Classique",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 79998
+  },
+  {
+   "page": 17,
+   "nom": "Casque Adeur",
+   "niveau": 170,
+   "quantite": 3,
+   "prix": 79998
+  },
+  {
+   "page": 17,
+   "nom": "Sangle Handeur",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 79988
+  },
+  {
+   "page": 17,
+   "nom": "Souliers Traditionnels",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 79899
+  },
+  {
+   "page": 17,
+   "nom": "Dague des nouveaux Anciens",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 78000
+  },
+  {
+   "page": 17,
+   "nom": "Sangle Handeur",
+   "niveau": 170,
+   "quantite": 2,
+   "prix": 77500
+  },
+  {
+   "page": 18,
+   "nom": "Dague des nouveaux Anciens",
+   "niveau": 170,
+   "quantite": 8,
+   "prix": 77000
+  },
+  {
+   "page": 18,
+   "nom": "Ceinture Rageuse",
+   "niveau": 170,
+   "quantite": 2,
+   "prix": 75495
+  },
+  {
+   "page": 18,
+   "nom": "Dague des nouveaux Anciens",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 75000
+  },
+  {
+   "page": 18,
+   "nom": "Les Vent-Vies",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 74966
+  },
+  {
+   "page": 18,
+   "nom": "Drap Némie",
+   "niveau": 170,
+   "quantite": 9,
+   "prix": 69999
+  },
+  {
+   "page": 18,
+   "nom": "Les Peggues",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 69999
+  },
+  {
+   "page": 18,
+   "nom": "Souliers Traditionnels",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 68999
+  },
+  {
+   "page": 18,
+   "nom": "Mèche-Courte",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 65000
+  },
+  {
+   "page": 18,
+   "nom": "Epaulettes Hargie",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 64000
+  },
+  {
+   "page": 19,
+   "nom": "Chapotaqué",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 59997
+  },
+  {
+   "page": 19,
+   "nom": "Plastron Flore",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 57698
+  },
+  {
+   "page": 19,
+   "nom": "Ceinture Mate-moi",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 55994
+  },
+  {
+   "page": 19,
+   "nom": "Caperpétuelle",
+   "niveau": 170,
+   "quantite": 16,
+   "prix": 55555
+  },
+  {
+   "page": 19,
+   "nom": "Capuche de Javého",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 54999
+  },
+  {
+   "page": 19,
+   "nom": "Mamaboutres",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 49998
+  },
+  {
+   "page": 19,
+   "nom": "Ceinture du Roublard Smisse",
+   "niveau": 170,
+   "quantite": 13,
+   "prix": 48998
+  },
+  {
+   "page": 19,
+   "nom": "Cape Riktus Elite",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 48799
+  },
+  {
+   "page": 19,
+   "nom": "Foulard Nica",
+   "niveau": 170,
+   "quantite": 5,
+   "prix": 45990
+  },
+  {
+   "page": 20,
+   "nom": "Annombre",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 45000
+  },
+  {
+   "page": 20,
+   "nom": "La Planque",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 44999
+  },
+  {
+   "page": 20,
+   "nom": "Bottes Homatisme",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 44888
+  },
+  {
+   "page": 20,
+   "nom": "Mamaboutres",
+   "niveau": 170,
+   "quantite": 2,
+   "prix": 44799
+  },
+  {
+   "page": 20,
+   "nom": "Heaume du Chevalier Azur",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 43999
+  },
+  {
+   "page": 20,
+   "nom": "Anneau du Paladeux",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 39999
+  },
+  {
+   "page": 20,
+   "nom": "Anneau du Paladeux",
+   "niveau": 170,
+   "quantite": 2,
+   "prix": 39995
+  },
+  {
+   "page": 20,
+   "nom": "Anneau de Javého",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 39775
+  },
+  {
+   "page": 20,
+   "nom": "Caskancien",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 36000
+  },
+  {
+   "page": 21,
+   "nom": "Cicatrice",
+   "niveau": 170,
+   "quantite": 4,
+   "prix": 34988
+  },
+  {
+   "page": 21,
+   "nom": "Bottes Innovantes",
+   "niveau": 170,
+   "quantite": 3,
+   "prix": 33997
+  },
+  {
+   "page": 21,
+   "nom": "Bottes Homatisme",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 30995
+  },
+  {
+   "page": 21,
+   "nom": "Couvre-chef Ordinaire",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 29992
+  },
+  {
+   "page": 21,
+   "nom": "Bottes de Javého",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 27998
+  },
+  {
+   "page": 21,
+   "nom": "Poutrolettes",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 27350
+  },
+  {
+   "page": 21,
+   "nom": "Plastron Flétri",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 25000
+  },
+  {
+   "page": 21,
+   "nom": "Lavano",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 24000
+  },
+  {
+   "page": 21,
+   "nom": "Bandana du Roublard Smisse",
+   "niveau": 170,
+   "quantite": 3,
+   "prix": 22897
+  },
+  {
+   "page": 22,
+   "nom": "L'Ephémère",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 19992
+  },
+  {
+   "page": 22,
+   "nom": "Blouse du Roublard Smisse",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 18999
+  },
+  {
+   "page": 22,
+   "nom": "Cape du Roublard Smisse",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 18997
+  },
+  {
+   "page": 22,
+   "nom": "Epée Discontinue",
+   "niveau": 170,
+   "quantite": 2,
+   "prix": 18885
+  },
+  {
+   "page": 22,
+   "nom": "Pensées",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 17000
+  },
+  {
+   "page": 22,
+   "nom": "Pensées",
+   "niveau": 170,
+   "quantite": 2,
+   "prix": 16997
+  },
+  {
+   "page": 22,
+   "nom": "Anneau de Serre d'Acier",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 16665
+  },
+  {
+   "page": 22,
+   "nom": "Anneau de Serre d'Acier",
+   "niveau": 170,
+   "quantite": 4,
+   "prix": 16000
+  },
+  {
+   "page": 22,
+   "nom": "Casquétie",
+   "niveau": 170,
+   "quantite": 2,
+   "prix": 15000
+  },
+  {
+   "page": 23,
+   "nom": "La Syclologée",
+   "niveau": 170,
+   "quantite": 2,
+   "prix": 14998
+  },
+  {
+   "page": 23,
+   "nom": "Bottes Riktus Elite",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 14996
+  },
+  {
+   "page": 23,
+   "nom": "Bottes Riktus Elite",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 14989
+  },
+  {
+   "page": 23,
+   "nom": "Patapourtour",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 14500
+  },
+  {
+   "page": 23,
+   "nom": "Stalagpourtour",
+   "niveau": 170,
+   "quantite": 2,
+   "prix": 14499
+  },
+  {
+   "page": 23,
+   "nom": "Bottantiques",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 14000
+  },
+  {
+   "page": 23,
+   "nom": "Plastron Frénétique",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 13998
+  },
+  {
+   "page": 23,
+   "nom": "Capdmirable",
+   "niveau": 170,
+   "quantite": 4,
+   "prix": 13776
+  },
+  {
+   "page": 23,
+   "nom": "Plastroriginal",
+   "niveau": 170,
+   "quantite": 3,
+   "prix": 13498
+  },
+  {
+   "page": 24,
+   "nom": "Plastron Frénétique",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 13332
+  },
+  {
+   "page": 24,
+   "nom": "Le Casquepoutre",
+   "niveau": 170,
+   "quantite": 2,
+   "prix": 10500
+  },
+  {
+   "page": 24,
+   "nom": "Plastron Riktus Elite",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 9999
+  },
+  {
+   "page": 24,
+   "nom": "Epaulettes Rageuses",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 9994
+  },
+  {
+   "page": 24,
+   "nom": "Cape de Javého",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 9979
+  },
+  {
+   "page": 24,
+   "nom": "Coiffe de Gunsho",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 9498
+  },
+  {
+   "page": 24,
+   "nom": "Bottes de Javého",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 9495
+  },
+  {
+   "page": 24,
+   "nom": "La Baguapoutre",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 9399
+  },
+  {
+   "page": 24,
+   "nom": "Martôt",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 9332
+  },
+  {
+   "page": 25,
+   "nom": "Mamapoutrulette",
+   "niveau": 170,
+   "quantite": 2,
+   "prix": 8997
+  },
+  {
+   "page": 25,
+   "nom": "La Baguapoutre",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 8000
+  },
+  {
+   "page": 25,
+   "nom": "Bottes du Roublard Smisse",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 7888
+  },
+  {
+   "page": 25,
+   "nom": "Epaulettes Riktus Elite",
+   "niveau": 170,
+   "quantite": 3,
+   "prix": 7498
+  },
+  {
+   "page": 25,
+   "nom": "Epée Bon Œil",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 7297
+  },
+  {
+   "page": 25,
+   "nom": "Pelle Mécanique",
+   "niveau": 170,
+   "quantite": 10,
+   "prix": 6999
+  },
+  {
+   "page": 25,
+   "nom": "Pelle Mécanique",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 6997
+  },
+  {
+   "page": 25,
+   "nom": "Coiffure Leuse",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 6996
+  },
+  {
+   "page": 25,
+   "nom": "Capassée",
+   "niveau": 170,
+   "quantite": 5,
+   "prix": 6799
+  },
+  {
+   "page": 26,
+   "nom": "Coiffure Leuse",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 5997
+  },
+  {
+   "page": 26,
+   "nom": "Bottes Antrin",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 5899
+  },
+  {
+   "page": 26,
+   "nom": "Anneau Rageur",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 5898
+  },
+  {
+   "page": 26,
+   "nom": "Anneau Rageur",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 5500
+  },
+  {
+   "page": 26,
+   "nom": "Multimonk",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 5443
+  },
+  {
+   "page": 26,
+   "nom": "Gant du Roublard Smisse",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 5396
+  },
+  {
+   "page": 26,
+   "nom": "Le Répétable",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 4994
+  },
+  {
+   "page": 26,
+   "nom": "Ravage Instable",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 4800
+  },
+  {
+   "page": 26,
+   "nom": "Prévisiobottes",
+   "niveau": 170,
+   "quantite": 9,
+   "prix": 4798
+  },
+  {
+   "page": 27,
+   "nom": "La Sanguinolente",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 3999
+  },
+  {
+   "page": 27,
+   "nom": "La Sanguinolente",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 3899
+  },
+  {
+   "page": 27,
+   "nom": "Armurétro",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 3200
+  },
+  {
+   "page": 27,
+   "nom": "La Sanguinolente",
+   "niveau": 170,
+   "quantite": 2,
+   "prix": 3100
+  },
+  {
+   "page": 27,
+   "nom": "L'Epée Poutreuse",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 2998
+  },
+  {
+   "page": 27,
+   "nom": "L'Epée Poutreuse",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 2899
+  },
+  {
+   "page": 27,
+   "nom": "Anneau Tonne",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 2799
+  },
+  {
+   "page": 27,
+   "nom": "Masque Riktus Elite",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 2379
+  },
+  {
+   "page": 27,
+   "nom": "Lanco Plumo",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 1999
+  },
+  {
+   "page": 28,
+   "nom": "Anneau Poutreux",
+   "niveau": 170,
+   "quantite": 2,
+   "prix": 1994
+  },
+  {
+   "page": 28,
+   "nom": "Ceinture Baine",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 1993
+  },
+  {
+   "page": 28,
+   "nom": "Mamapoutrecasque",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 1993
+  },
+  {
+   "page": 28,
+   "nom": "Lanco Plumo",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 1900
+  },
+  {
+   "page": 28,
+   "nom": "Coiffe Frénétique",
+   "niveau": 170,
+   "quantite": 3,
+   "prix": 1899
+  },
+  {
+   "page": 28,
+   "nom": "Coiffe Frénétique",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 1897
+  },
+  {
+   "page": 28,
+   "nom": "Cape d'Encapuchonné",
+   "niveau": 170,
+   "quantite": 3,
+   "prix": 1800
+  },
+  {
+   "page": 28,
+   "nom": "Anneau Riktus Elite",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 1798
+  },
+  {
+   "page": 28,
+   "nom": "Anneau Frénétique",
+   "niveau": 170,
+   "quantite": 1,
+   "prix": 1798
+  }
+ ]
+}

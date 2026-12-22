@@ -26,7 +26,10 @@ import unicodedata
 from pathlib import Path
 
 import cv2
+import numpy as np
 import pytesseract
+
+import icones
 
 RACINE = Path(__file__).resolve().parent.parent
 RELEVES = RACINE / "data" / "releves"
@@ -35,7 +38,6 @@ CACHE_CDN = RACINE / "data" / "items_cdn"
 RARETES = {"Commun": 0, "Inhabituel": 1, "Rare": 2, "Mythique": 3,
            "Légendaire": 4, "Relique": 5, "Souvenir": 6, "Épique": 7}
 SEUIL_NOM = 0.85          # en dessous, la correspondance avec le CDN est jugée faible
-ECART_TAILLE_MAX = 4      # px d'écart toléré entre la vidéo et la taille de config.json
 
 
 # ---------------------------------------------------------------- OCR
@@ -80,19 +82,67 @@ def zone(f, z):
     return f[z["y0"]:z["y1"], z["x0"]:z["x1"]]
 
 
+def ouvrir(video):
+    """cv2.VideoCapture ne sait pas ouvrir un chemin accentué sous Windows : on passe
+    alors par le chemin court 8.3, ou à défaut par une copie temporaire."""
+    video = Path(video)
+    cap = cv2.VideoCapture(str(video))
+    if cap.isOpened() or not video.exists():
+        return cap
+    if os.name == "nt":
+        import ctypes
+        buf = ctypes.create_unicode_buffer(1024)
+        if ctypes.windll.kernel32.GetShortPathNameW(str(video.resolve()), buf, 1024):
+            cap = cv2.VideoCapture(buf.value)
+    return cap
+
+
+def mesurer_decalage(f, cfg):
+    """Décalage (dx, dy) de la fenêtre HDV par rapport aux coordonnées de config.json,
+    trouvé en cherchant l'en-tête des colonnes dans l'image."""
+    g = cfg.get("gabarit_entete")
+    if not g:
+        return 0, 0
+    gab = cv2.imread(str(RACINE / g["fichier"]))
+    res = cv2.matchTemplate(f, gab, cv2.TM_CCOEFF_NORMED)
+    _, score, _, (x, y) = cv2.minMaxLoc(res)
+    if score < g["score_min"]:
+        sys.exit(f"En-tête des colonnes introuvable dans la vidéo (score {score:.2f}) : "
+                 "la capture doit montrer la fenêtre de l'HDV entière.")
+    return x - g["x0"], y - g["y0"]
+
+
+def recaler(f, dx, dy, larg, haut):
+    """Ramène l'image dans le repère de config.json (fond noir là où il manque des pixels)."""
+    if (dx, dy) == (0, 0) and f.shape[1] == larg and f.shape[0] == haut:
+        return f
+    m = np.float32([[1, 0, -dx], [0, 1, -dy]])
+    return cv2.warpAffine(f, m, (larg, haut), borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+
+
 def pages_stables(video, cfg):
     """Renvoie l'image du milieu de chaque segment stable (une par page affichée)."""
     det, zl = cfg["detection"], cfg["zone_lignes"]
-    cap = cv2.VideoCapture(str(video))
+    cap = ouvrir(video)
     if not cap.isOpened():
         sys.exit(f"Impossible d'ouvrir {video}")
     larg, haut = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
     attendu = cfg["capture"]
-    if abs(larg - attendu["largeur"]) > ECART_TAILLE_MAX or abs(haut - attendu["hauteur"]) > ECART_TAILLE_MAX:
-        sys.exit(f"Vidéo en {larg}×{haut}, config.json prévu pour {attendu['largeur']}×{attendu['hauteur']} : "
-                 "recadrer la vidéo sur la fenêtre de l'HDV, ou adapter config.json.")
-    if (larg, haut) != (attendu["largeur"], attendu["hauteur"]):
-        print(f"Attention : vidéo en {larg}×{haut} au lieu de {attendu['largeur']}×{attendu['hauteur']}.")
+    L, H = attendu["largeur"], attendu["hauteur"]
+    ok, f0 = cap.read()
+    if not ok:
+        sys.exit(f"Vidéo vide : {video}")
+    dx, dy = mesurer_decalage(f0, cfg)
+    # Toutes les zones lues doivent tomber dans la vidéo une fois le décalage appliqué.
+    zones = [cfg["zone_lignes"], cfg["page"], cfg["total_objets"]]
+    if (min(z["x0"] for z in zones) + dx < 0 or max(z["x1"] for z in zones) + dx > larg
+            or min(z["y0"] for z in zones) + dy < 0 or max(z["y1"] for z in zones) + dy > haut):
+        sys.exit(f"Vidéo en {larg}×{haut}, fenêtre décalée de ({dx:+d}, {dy:+d}) px : une partie de "
+                 "l'HDV est hors de l'image. Recadrer la vidéo sur la fenêtre entière.")
+    if (larg, haut, dx, dy) != (L, H, 0, 0):
+        print(f"Attention : vidéo en {larg}×{haut} au lieu de {L}×{H}, "
+              f"fenêtre décalée de ({dx:+d}, {dy:+d}) px : images recalées.")
+    cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
 
     # 1er passage : écart d'une image à la suivante, sans garder les images en mémoire.
     ecarts, prec, n = [], None, 0
@@ -100,6 +150,7 @@ def pages_stables(video, cfg):
         ok, f = cap.read()
         if not ok:
             break
+        f = recaler(f, dx, dy, L, H)
         g = cv2.cvtColor(zone(f, zl), cv2.COLOR_BGR2GRAY)
         if prec is not None:
             ecarts.append(cv2.absdiff(g, prec).mean())
@@ -115,14 +166,14 @@ def pages_stables(video, cfg):
     voulues = [(a + b) // 2 for a, b in segs if b - a + 1 >= det["images_stables_min"]]
 
     # 2e passage : on ne garde que les images voulues.
-    cap, images, k = cv2.VideoCapture(str(video)), [], 0
+    cap, images, k = ouvrir(video), [], 0
     cible = set(voulues)
     while cible:
         ok, f = cap.read()
         if not ok:
             break
         if k in cible:
-            images.append((k, f))
+            images.append((k, recaler(f, dx, dy, L, H)))
             cible.discard(k)
         k += 1
     cap.release()
@@ -155,7 +206,7 @@ def lire_page(f, cfg):
         if icone.std() <= 15:      # ligne vide : fond uni, sans icône
             continue
         h = slice(y - 27, y + 27)  # les noms longs tiennent sur deux lignes
-        lignes.append({"ligne": k + 1,
+        lignes.append({"ligne": k + 1, "icone": icone,
                        "nom_lu": lire_texte(f[h, col["nom"]["x0"]:col["nom"]["x1"]]),
                        "niveau": lire_entier(f[h, col["niveau"]["x0"]:col["niveau"]["x1"]]),
                        "quantite": lire_entier(f[h, col["quantite"]["x0"]:col["quantite"]["x1"]]),
@@ -273,7 +324,7 @@ def main():
             if isinstance(o["niveau"], int) and not filt["niveau_min"] <= o["niveau"] <= filt["niveau_max"]:
                 erreurs.append(f"{lieu} : niveau {o['niveau']} hors du filtre "
                                f"{filt['niveau_min']}–{filt['niveau_max']}")
-            o["_lieu"] = lieu
+            o["_lieu"], o["_icone"] = lieu, l["icone"]
             offres.append(o)
 
     # Contrôles obligatoires (CLAUDE.md, pipeline étape 4).
@@ -306,7 +357,9 @@ def main():
             print("  -", e)
         sys.exit(1)
 
+    nouvelles = 0
     for o in offres:
+        nouvelles += icones.enregistrer(o["nom"], o.pop("_icone"))
         del o["_lieu"]
     releve = {"date": args.date, "recherche": args.recherche, "filtres": filt,
               "total_affiche": total, "pages": nb, "offres": offres}
@@ -314,6 +367,8 @@ def main():
     sortie.write_text(json.dumps(releve, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"\nContrôles réussis : {len(offres)} offres, {nb} pages, prix en ordre {sens}.")
     print(f"Écrit : {sortie}")
+    if nouvelles:
+        print(f"{nouvelles} nouvelle(s) icône(s) dans {icones.DOSSIER.relative_to(RACINE)}.")
 
 
 if __name__ == "__main__":

@@ -1,4 +1,5 @@
-"""Régénère docs/data.json à partir de tous les relevés de data/releves/.
+"""Régénère docs/data.json et docs/icons.jpg à partir de tous les relevés de data/releves/
+et des icônes de data/icones/ (écrites par releve.py).
 
 Les fiches des objets (ID officiel, type, icône, caractéristiques) viennent des
 fichiers du CDN Ankama mis en cache dans data/items_cdn/<version>/. Ce script ne
@@ -12,10 +13,16 @@ import re
 import sys
 from pathlib import Path
 
+import cv2
+import numpy as np
+
+import icones
+
 RACINE = Path(__file__).resolve().parent.parent
 RELEVES = RACINE / "data" / "releves"
 CACHE_CDN = RACINE / "data" / "items_cdn"
 SORTIE = RACINE / "docs" / "data.json"
+PLANCHE = RACINE / "docs" / "icons.jpg"
 
 # Rareté affichée dans l'HDV -> baseParameters.rarity du CDN.
 RARETES = {"Commun": 0, "Inhabituel": 1, "Rare": 2, "Mythique": 3,
@@ -151,7 +158,22 @@ def main():
         detail = ", ".join(f"action {k} ×{n}" for k, n in sorted(non_traduits.items()))
         print(f"Effets non traduits (non affichés) : {detail}")
 
-    data = {"cols": 15, "size": 48, "items": noms, "releves": sortie_releves,
+    # Planche d'icônes : case i = objet i. Une icône absente laisse une case noire.
+    t, c = icones.TAILLE, icones.COLONNES
+    planche = np.zeros((-(-len(noms) // c) * t, c * t, 3), np.uint8)
+    manquantes = []
+    for i, nom in enumerate(noms):
+        img = cv2.imread(str(icones.fichier(nom)))
+        if img is None:
+            manquantes.append(nom)
+            continue
+        planche[(i // c) * t:(i // c + 1) * t, (i % c) * t:(i % c + 1) * t] = img
+    ok, jpg = cv2.imencode(".jpg", planche, [cv2.IMWRITE_JPEG_QUALITY, icones.QUALITE_JPEG])
+    PLANCHE.write_bytes(jpg.tobytes())
+    if manquantes:
+        print(f"{len(manquantes)} icône(s) absente(s) de data/icones/ (case noire) : " + ", ".join(manquantes))
+
+    data = {"cols": c, "size": t, "items": noms, "releves": sortie_releves,
             "cdn": cdn.name, "fiches": fiches}
     SORTIE.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"{SORTIE.relative_to(RACINE)} : {len(noms)} objets, {len(releves)} relevé(s), "

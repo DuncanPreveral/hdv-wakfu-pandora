@@ -40,9 +40,14 @@ data/
   releves/                  # 1 fichier JSON par relevé, jamais modifié après validation
     2026-12-21_equipements-legendaire-156-170.json
   items_cdn/                # cache local des JSON officiels Ankama (ignoré par git)
+  icones/                   # 1 PNG 48×48 par objet, écrit par releve.py, jamais remplacé
 videos/                     # vidéos brutes (ignorées par git, trop lourdes)
 tools/
   detect_pages.py           # prototype : pages stables + découpe des icônes
+  releve.py                 # vidéo → relevé JSON (+ icônes des nouveaux objets)
+  build_site.py             # relevés + icônes → docs/data.json et docs/icons.jpg
+  icones.py                 # noms de fichiers des icônes, taille de la planche
+  gabarit_entete.png        # en-tête des colonnes, sert à recaler une vidéo décalée
 docs/                       # ce que GitHub Pages sert
   index.html
   data.json                 # agrégat de tous les relevés, généré
@@ -129,9 +134,12 @@ suivante à un rythme d'environ une seconde par page.
    - les prix sont des entiers positifs.
    Si un contrôle échoue, ne rien écrire et afficher les lignes en cause.
 5. **Icônes** : découpées dans l'image de la page, à gauche de chaque ligne.
-   La quantité est incrustée dans l'icône, c'est normal.
-6. **Génération du site** : un script `tools/build_site.py` (à écrire) relit tous les
-   relevés et régénère `docs/data.json` et `docs/icons.jpg`.
+   La quantité est incrustée dans l'icône, c'est normal. `releve.py` écrit l'icône de
+   chaque objet jamais vu dans `data/icones/<nom-simplifie>.png` (première apparition),
+   sans jamais remplacer une icône existante.
+6. **Génération du site** : `tools/build_site.py` relit tous les relevés et régénère
+   `docs/data.json`, puis assemble `docs/icons.jpg` depuis `data/icones/` (case i =
+   objet i ; une icône absente laisse une case noire et est signalée).
 
 ### Coordonnées (pour une capture de 1276×950)
 
@@ -147,8 +155,12 @@ suivante à un rythme d'environ une seconde par page.
 | « Page X / N » | y ≈ 900→935, x ≈ 1070→1180 |
 | « N Objets » | y ≈ 235→265, x ≈ 378→500 |
 
-Ces valeurs changent si la fenêtre a une autre taille. Les sortir dans `config.json`,
-ou mieux, détecter la fenêtre automatiquement.
+Ces valeurs sont dans `config.json`. La capture n'est jamais tout à fait au même
+cadrage (22/12 : 1270×952, fenêtre décalée de −4, −3 px) : `releve.py` cherche
+l'en-tête des colonnes (`tools/gabarit_entete.png`) dans la 1re image, en déduit le
+décalage et recale toutes les images. Il refuse la vidéo si l'en-tête est introuvable
+ou si une zone lue sort de l'image. Une fenêtre de taille vraiment différente
+(interface agrandie) demanderait d'autres coordonnées.
 
 ## Données officielles Ankama (CDN)
 
@@ -207,8 +219,9 @@ git add data docs && git commit -m "Relevé du 28/12" && git push
 4. Gérer plusieurs recherches (une par catégorie HDV) : sélecteur sur le site, et
    courbes calculées par recherche.
 5. Ajouter au site les ID et types officiels venant du CDN.
-6. Plus tard, si utile : une icône par fichier plutôt qu'une planche, pour éviter
-   de tout régénérer quand un nouvel objet apparaît.
+6. Une icône par fichier dans `data/icones/`, planche régénérée par `build_site.py`.
+   **Fait le 22/12/2026.** Plus tard, si utile : servir les PNG directement plutôt
+   qu'une planche.
 
 ## Objectif d'analyse : spéculer dans la tranche
 
