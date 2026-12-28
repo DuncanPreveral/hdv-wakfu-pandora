@@ -38,6 +38,7 @@ CACHE_CDN = RACINE / "data" / "items_cdn"
 RARETES = {"Commun": 0, "Inhabituel": 1, "Rare": 2, "Mythique": 3,
            "Légendaire": 4, "Relique": 5, "Souvenir": 6, "Épique": 7}
 SEUIL_NOM = 0.85          # en dessous, la correspondance avec le CDN est jugée faible
+IMAGES_PAR_PAGE = 9       # images comparées par page, pour repérer une infobulle de passage
 
 
 # ---------------------------------------------------------------- OCR
@@ -120,8 +121,26 @@ def recaler(f, dx, dy, larg, haut):
     return cv2.warpAffine(f, m, (larg, haut), borderMode=cv2.BORDER_CONSTANT, borderValue=0)
 
 
+def effacer_passages(lot, cfg):
+    """Image du milieu du lot, où chaque ligne masquée un instant (infobulle, curseur) est
+    remplacée par la médiane du lot. Les autres lignes ne changent pas du tout : l'OCR est
+    sensible au moindre pixel."""
+    f, med = lot[len(lot) // 2].copy(), np.sort(np.stack(lot), axis=0)[len(lot) // 2]
+    ecart = cv2.cvtColor(cv2.absdiff(f, med), cv2.COLOR_BGR2GRAY)
+    li, zl = cfg["lignes"], cfg["zone_lignes"]
+    zones = [cfg["page"], cfg["total_objets"]]
+    for k in range(li["par_page"]):
+        y = li["centre_ligne_1"] + li["pas"] * k
+        zones.append({"y0": y - 27, "y1": y + 27, "x0": zl["x0"], "x1": zl["x1"]})
+    for z in zones:
+        if (zone(ecart, z) > 40).sum() >= 20:      # 0 pixel sans passage, 247 avec une infobulle
+            zone(f, z)[:] = zone(med, z)
+    return f
+
+
 def pages_stables(video, cfg):
-    """Renvoie l'image du milieu de chaque segment stable (une par page affichée)."""
+    """Renvoie l'image du milieu de chaque segment stable (une par page affichée),
+    débarrassée de ce qui n'a fait que passer devant."""
     det, zl = cfg["detection"], cfg["zone_lignes"]
     cap = ouvrir(video)
     if not cap.isOpened():
@@ -163,19 +182,23 @@ def pages_stables(video, cfg):
             segs.append((debut, k - 1))
             debut = k
     segs.append((debut, n - 1))
-    voulues = [(a + b) // 2 for a, b in segs if b - a + 1 >= det["images_stables_min"]]
+    segs = [(a, b) for a, b in segs if b - a + 1 >= det["images_stables_min"]]
 
-    # 2e passage : on ne garde que les images voulues.
+    # 2e passage : images réparties dans chaque segment (nombre impair, donc avec celle du milieu).
     cap, images, k = ouvrir(video), [], 0
-    cible = set(voulues)
-    while cible:
-        ok, f = cap.read()
-        if not ok:
-            break
-        if k in cible:
-            images.append((k, recaler(f, dx, dy, L, H)))
-            cible.discard(k)
-        k += 1
+    for a, b in segs:
+        nb = min(IMAGES_PAR_PAGE, b - a + 1)
+        nb -= 1 - nb % 2
+        cible, lot = {a + (b - a) * (2 * i + 1) // (2 * nb) for i in range(nb)}, []
+        while k <= b:
+            ok, f = cap.read()
+            if not ok:
+                break
+            if k in cible:
+                lot.append(recaler(f, dx, dy, L, H))
+            k += 1
+        if lot:
+            images.append(((a + b) // 2, effacer_passages(lot, cfg)))
     cap.release()
 
     # La même page vue deux fois de suite (souris qui bouge) n'est gardée qu'une fois.

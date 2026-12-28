@@ -44,6 +44,7 @@ data/
 videos/                     # vidéos brutes (ignorées par git, trop lourdes)
 tools/
   detect_pages.py           # prototype : pages stables + découpe des icônes
+  enregistrer.py            # filme la fenêtre de l'HDV (Ctrl+F9) → videos/
   releve.py                 # vidéo → relevé JSON (+ icônes des nouveaux objets)
   build_site.py             # relevés + icônes → docs/data.json et docs/icons.jpg
   icones.py                 # noms de fichiers des icônes, taille de la planche
@@ -106,9 +107,21 @@ docs/                       # ce que GitHub Pages sert
 La vidéo est une capture de la **fenêtre de l'HDV seule**, qui passe d'une page à la
 suivante à un rythme d'environ une seconde par page.
 
+**Enregistrement** (`tools/enregistrer.py`) : tourne en arrière-plan, démarré avec Windows
+(raccourci « Enregistreur HDV » du dossier Démarrage). **Ctrl+F9** filme puis arrête,
+**Ctrl+Maj+F9** ferme l'enregistreur. Il ne filme jamais de lui-même : Duncan utilise aussi
+l'HDV pour son usage personnel. Au signal, il repère l'HDV avec `tools/gabarit_entete.png` et
+filme cette zone seule, sans curseur et sans perte (en crf 16, l'OCR perdait une quantité).
+Il n'envoie rien au jeu : les pages se tournent à la main. Chaque vidéo finie ajoute une
+ligne `VIDEO=…` à `videos/enregistreur.log`. Quand Duncan demande d'analyser ses vidéos,
+prendre celles de `videos/` qui n'ont pas encore de relevé. Leur nom reprend la dernière
+recherche connue : vérifier dans l'image que les filtres sont bien ceux-là.
+
 1. **Détection des pages** (`tools/detect_pages.py`) : on compare la zone des lignes
    d'une image à la suivante. Un segment stable d'au moins 4 images correspond à une
-   page, et on garde l'image du milieu.
+   page, et on garde l'image du milieu. Si une infobulle passe devant une ligne à cet instant
+   (28/12 : 850 000 lu 8 500), `releve.py` remplace cette ligne par la médiane de 9 images
+   de la page. Ne pas l'appliquer partout : l'OCR du 22/12 y perdait deux lignes.
 2. **Lecture des lignes** par OCR. Chaque page a
    9 lignes (la dernière peut en avoir moins). Colonnes à lire : nom, niveau,
    quantité, prix. Lire aussi le numéro « Page X / N » et le total « N Objets ».
@@ -200,6 +213,7 @@ ou si une zone lue sort de l'image. Une fenêtre de taille vraiment différente
 
 ```
 python tools/maj_cdn.py        # rare : 1 requête si la version est déjà en cache
+python tools/enregistrer.py --installer   # une seule fois : démarre avec Windows
 python tools/releve.py videos/xxx.mp4 --date 2026-12-28 --recherche equipements-legendaire-156-170
 python tools/build_site.py
 git add data docs && git commit -m "Relevé du 28/12" && git push
