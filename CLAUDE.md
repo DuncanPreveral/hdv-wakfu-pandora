@@ -218,6 +218,9 @@ ou si une zone lue sort de l'image. Une fenêtre de taille vraiment différente
   le `localStorage` (clé `craft-wakfu`).
 - `recettes.json` est un extrait des données du CDN Ankama : voir la règle sur la licence
   (plus haut).
+- Icônes : chargées depuis le dépôt de fans Vertylo/wakassets (décision de Duncan du
+  29/12/2026). Elles sont © Ankama et la licence des données ne les couvre pas : si Ankama
+  le demande, mettre `ICONES=''` dans `craft.html`. Ne pas les copier dans le dépôt.
 - Après une mise à jour du jeu : `python tools/maj_cdn.py`, puis `python tools/build_recettes.py`.
 - L'OCR n'est chargé qu'à la première capture (modèles dans `docs/ocr/`, moteur
   onnxruntime-web 1.31.1 depuis jsDelivr).

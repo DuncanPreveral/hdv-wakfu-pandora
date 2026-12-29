@@ -17,7 +17,7 @@ export function ressemblance(a,b,mini=0){
 export class Moteur{
   constructor(d){
     this.version=d.version;
-    this.objets=new Map(d.objets.map(([id,nom,niveau,rarete,eq])=>[id,{id,nom,niveau,rarete,equipement:!!eq}]));
+    this.objets=new Map(d.objets.map(([id,nom,niveau,rarete,eq,gfx])=>[id,{id,nom,niveau,rarete,equipement:!!eq,gfx}]));
     this.parProduit=new Map();
     for(const[id,metier,niveau,base,produit,rendement,l]of d.recettes){
       const ingredients=[];for(let i=0;i<l.length;i+=2)ingredients.push([l[i],l[i+1]]);

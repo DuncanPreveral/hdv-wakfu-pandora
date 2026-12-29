@@ -54,6 +54,9 @@ tr:nth-child(even) td{background:var(--row2)}
 td input{width:100%;text-align:right;padding:0 8px}
 td select{width:100%;font-size:14px;margin-top:4px}
 @media(max-width:560px){.box{padding:12px}td,th{padding-inline:3px}th{font-size:13px}th:nth-child(2),th:nth-child(4){width:54px}th:nth-child(3){width:64px}td input{padding:0 5px}}
+.ic{width:36px;height:36px;object-fit:contain;flex:none}
+.nom{display:flex;gap:10px;align-items:center}.nom>div{flex:1}
+@media(max-width:560px){.nom{gap:6px}.nom .ic{width:28px;height:28px}}
 tr.fini{opacity:.55}
 details{margin-top:18px}summary{cursor:pointer;min-height:32px}
 .etape,.ancien{border-bottom:1px solid var(--line);padding:10px 0}
@@ -82,7 +85,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--mut);fon
 <div id="res"><p class="note">Chargement des recettes…</p></div>
 </section>
 </main>
-<footer><div class="wrap">Les captures sont lues sur ton appareil et ne sont envoyées nulle part. La première lecture télécharge environ 10 Mo. <span id="version"></span>WAKFU est une marque d'Ankama ; site non officiel. WAKFU MMORPG : © 2012-<span id="an">2026</span> Ankama Studio. Tous droits réservés.</div></footer>
+<footer><div class="wrap">Les captures sont lues sur ton appareil et ne sont envoyées nulle part. La première lecture télécharge environ 10 Mo. <span id="version"></span>Icônes © Ankama, via <a href="https://github.com/Vertylo/wakassets" style="color:inherit">Wakassets</a>. WAKFU est une marque d'Ankama ; site non officiel. WAKFU MMORPG : © 2012-<span id="an">2026</span> Ankama Studio. Tous droits réservés.</div></footer>
 <script type="module">
 import{Moteur,RARETES}from'./craft-moteur.js';
 const TEINTES=['#c9d1d1','#c9d1d1','#6fd66f','#ff9d45','#ffe14d','#b98cff','#7cc7ff','#ff86c8'];
@@ -93,6 +96,14 @@ function el(t,p={},...enf){const e=document.createElement(t);for(const[k,v]of Ob
 const nomme=o=>el('span',{style:'color:'+teinte(o)},o.nom);
 
 $('an').textContent=new Date().getFullYear();
+// Icônes © Ankama servies par le dépôt de fans Vertylo/wakassets. Mettre '' pour les retirer.
+const ICONES='https://vertylo.github.io/wakassets/items/';
+function icone(o){
+  if(!ICONES||!o.gfx)return null;
+  // Icône introuvable : la place reste vide, les noms restent alignés.
+  const i=el('img',{className:'ic',alt:'',width:36,height:36,loading:'lazy',decoding:'async'});
+  i.onerror=()=>i.style.visibility='hidden';i.src=ICONES+o.gfx+'.png';return i;
+}
 let S={liste:[],stock:{},ouverts:[],tout:false,choix:{},histo:[]},M,lignes=[];
 try{S={...S,...JSON.parse(localStorage.getItem(CLE)||'{}')}}catch{}
 const sauver=()=>{try{localStorage.setItem(CLE,JSON.stringify(S))}catch{}};
@@ -134,7 +145,7 @@ function objets(){
     el('button',{className:'puce','aria-pressed':String((o?.id??null)===actif),style:o?'--c:'+teinte(o):'',onclick:()=>{choisir(o?.id??null);afficher()}},o?rar(o)+' · niv. '+o.niveau:'Rien')));
   $('objets').replaceChildren(...S.liste.map(x=>{
     const c=M.objets.get(x.cible),av=avant(x.cible).map(i=>M.objets.get(i));
-    return el('div',{className:'obj'},el('div',{className:'haut'},el('b',{style:'color:'+teinte(c)},x.nom),
+    return el('div',{className:'obj'},el('div',{className:'haut'},icone(c),el('b',{style:'color:'+teinte(c)},x.nom),
         el('input',{type:'number',min:1,value:x.qte,'aria-label':'Quantité de '+x.nom,onchange:e=>{x.qte=Math.max(1,Math.floor(+e.target.value)||1);afficher()}}),
         el('button',{onclick:()=>retirer([x])},'Retirer')),
       av.length?puces("J'ai déjà",[null,...av],x.possede,v=>x.possede=v):null,
@@ -143,7 +154,7 @@ function objets(){
 function historique(){
   const l=S.histo.filter(h=>!S.liste.some(x=>x.nom===h.nom)&&M.objets.has(h.cible));
   $('hist').hidden=!l.length;$('hist').firstElementChild.textContent='Historique ('+l.length+')';
-  $('anciens').replaceChildren(...l.map(h=>{const o=M.objets.get(h.cible);return el('div',{className:'ancien'},
+  $('anciens').replaceChildren(...l.map(h=>{const o=M.objets.get(h.cible);return el('div',{className:'ancien'},icone(o),
     el('div',{},nomme(o),el('div',{className:'note'},(h.qte>1?h.qte+' × ':'')+rar(o)+' · niv. '+o.niveau+' · '+new Date(h.date).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}))),
     el('button',{onclick:()=>{const{date,...x}=h;if(!valider(x))return dire(h.nom+" n'a plus de recette dans cette version du jeu.",true);S.liste.push(x);dire(h.nom+' remis dans la liste.');afficher()}},'Remettre'))}));
 }
@@ -151,9 +162,9 @@ function ressources(){
   if(!S.liste.length){lignes=[];$('res').replaceChildren(el('p',{className:'note'},'Ajoute une capture ou un objet pour voir la liste.'));return}
   const r=M.calculer(S.liste.map(x=>({id:x.cible,possede:x.possede,qte:x.qte})),S);lignes=r.lignes;
   const ligne=o=>el('tr',{className:o.manque?'':'fini'},
-    el('td',{},nomme(o),el('div',{className:'note'},o.equipement&&!o.fabricable?rar(o)+', à obtenir en jeu':o.metier?o.metier+' ':'',
+    el('td',{},el('div',{className:'nom'},icone(o),el('div',{},nomme(o),el('div',{className:'note'},o.equipement&&!o.fabricable?rar(o)+', à obtenir en jeu':o.metier?o.metier+' ':'',
         o.fabricable&&!S.tout?el('button',{className:'lien','aria-label':(o.ouvert?'Replier ':'Détailler ')+o.nom,onclick:()=>{S.ouverts=o.ouvert?S.ouverts.filter(i=>i!==o.id):[...S.ouverts,o.id];afficher()}},o.ouvert?'Replier':'Détailler'):null),
-      o.ouvert&&o.recettes.length>1?el('select',{'aria-label':'Recette de '+o.nom,onchange:e=>{S.choix[o.id]=+e.target.value;afficher()}},o.recettes.map(c=>el('option',{value:c.id,selected:c.id===o.recette},c.texte))):null),
+      o.ouvert&&o.recettes.length>1?el('select',{'aria-label':'Recette de '+o.nom,onchange:e=>{S.choix[o.id]=+e.target.value;afficher()}},o.recettes.map(c=>el('option',{value:c.id,selected:c.id===o.recette},c.texte))):null))),
     el('td',{},fmt(o.besoin)),
     el('td',{},el('input',{type:'number',min:0,placeholder:'0',value:S.stock[o.id]||'','aria-label':'En stock : '+o.nom,onchange:e=>{const v=Math.max(0,Math.floor(+e.target.value)||0);if(v)S.stock[o.id]=v;else delete S.stock[o.id];afficher()}})),
     el('td',{},o.manque?fmt(o.manque):'✓'));

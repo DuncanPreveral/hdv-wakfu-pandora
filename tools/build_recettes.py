@@ -1,6 +1,7 @@
 """Génère docs/recettes.json (lu par docs/craft.html) depuis le cache CDN local.
 
-Ne garde que ce dont le calculateur a besoin : noms français, niveau, rareté, recettes.
+Ne garde que ce dont le calculateur a besoin : noms français, niveau, rareté,
+numéro d'icône, recettes.
 Ne télécharge rien : lancer d'abord tools/maj_cdn.py. À relancer après une mise à jour du jeu.
 
 Usage : python tools/build_recettes.py [--cdn data/items_cdn/1.94.3.65]
@@ -34,11 +35,13 @@ def main():
     for x in lire("jobsItems"):
         d = x["definition"]
         objets[d["id"]] = [d["id"], (x.get("title") or {}).get("fr") or f"Objet {d['id']}",
-                           d.get("level", 0), d.get("rarity", 0), 0]
+                           d.get("level", 0), d.get("rarity", 0), 0,
+                           d["graphicParameters"]["gfxId"]]
     for x in lire("items"):
         d = x["definition"]["item"]
         objets[d["id"]] = [d["id"], (x.get("title") or {}).get("fr") or f"Objet {d['id']}",
-                           d.get("level", 0), d["baseParameters"]["rarity"], 1]
+                           d.get("level", 0), d["baseParameters"]["rarity"], 1,
+                           d["graphicParameters"]["gfxId"]]
 
     metiers = {c["definition"]["id"]: c["title"]["fr"] for c in lire("recipeCategories")}
     ingredients = defaultdict(list)
