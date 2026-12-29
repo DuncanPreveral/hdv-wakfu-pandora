@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HDV Wakfu — calcul de craft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#12181c;--panel:#1b2328;--row:#212a30;--row2:#1d252a;--line:#2c373e;--ink:#eef2f1;--mut:#9aa8ad;--teal:#1f6f78;--teal2:#2b8f99;--gold:#e7c873;--up:#e8705a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Alegreya,Georgia,serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{background:linear-gradient(135deg,#17565e,#2a8c95 60%,#1f6f78);color:#fff;padding:26px 0 22px}
+header h1{font-size:clamp(32px,5vw,48px)}
+header p{margin:6px 0 0;color:#d6ecee}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+nav a{color:#fff;text-decoration:none;padding:8px 14px;border-radius:8px;border:1px solid #ffffff59}
+nav a[aria-current]{background:#0f3f45;border-color:transparent;font-weight:700}
+main.wrap{padding-block:20px 40px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;align-items:start}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+button,input,select{font:inherit;color:inherit;background:var(--row);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px}
+button{cursor:pointer}button:hover{border-color:var(--teal2)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button.lien{background:none;border:0;padding:4px;min-height:0;color:#6cc7d0;font-size:14px;text-decoration:underline}
+#depot{width:100%;padding:24px 14px;border:2px dashed #4b6067}
+#depot.dessus{border-color:var(--gold)}
+#depot b{display:block;font:700 22px Alegreya,serif}
+.note{font-size:14px;color:var(--mut)}
+#etat{min-height:24px;margin:10px 0}#etat.err{color:var(--up)}
+.cherche{position:relative}.cherche input{width:100%}
+#prop{position:absolute;z-index:2;inset:100% 0 auto;max-height:300px;overflow:auto;background:var(--row);border:1px solid var(--teal2);border-radius:8px}
+#prop:empty{display:none}#prop button{display:block;width:100%;text-align:left;border:0;border-radius:0}
+.obj{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+.haut{display:flex;gap:8px;align-items:center}.haut b{flex:1;font:700 20px Alegreya,serif;overflow-wrap:anywhere}
+.haut input{width:68px}
+.choix{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.choix>span{width:70px}
+.puce{min-height:38px;font-size:14px;color:var(--c,var(--ink))}
+.puce[aria-pressed=true]{background:var(--c,var(--ink));border-color:transparent;color:#12181c;font-weight:700}
+.barre{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}.barre h2{flex:1 1 200px;font-size:26px}
+.barre label{display:flex;gap:6px;align-items:center;min-height:44px}.barre input{min-height:0;width:18px;height:18px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:12px}
+th{font-size:14px;color:var(--mut);font-weight:600;padding:6px;border-bottom:1px solid var(--line);text-align:right}
+td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th:nth-child(2),th:nth-child(4){width:68px}th:nth-child(3){width:82px}
+td:first-child,td:last-child{font-weight:700}td .note{font-weight:400}
+tr:nth-child(even) td{background:var(--row2)}
+td input{width:100%;text-align:right;padding:0 8px}
+td select{width:100%;font-size:14px;margin-top:4px}
+@media(max-width:560px){.box{padding:12px}td,th{padding-inline:3px}th{font-size:13px}th:nth-child(2),th:nth-child(4){width:54px}th:nth-child(3){width:64px}td input{padding:0 5px}}
+tr.fini{opacity:.55}
+details{margin-top:18px}summary{cursor:pointer;min-height:32px}
+.etape,.ancien{border-bottom:1px solid var(--line);padding:10px 0}
+.ancien{display:flex;gap:10px;align-items:center}.ancien>div{flex:1}
+#oubli{margin-top:12px}
+footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Calcul de craft</h1>
+<p>Toutes les ressources pour monter un objet en rareté, à partir d'une capture.</p>
+<nav aria-label="Pages"><a href="./">Prix de l'HDV</a><a href="craft.html" aria-current="page">Calcul de craft</a></nav>
+</div></header>
+<main class="wrap">
+<section class="box" aria-label="Objets à fabriquer">
+<button id="depot"><b>Ajouter une capture</b><span class="note">Ctrl+V, glisser une image, ou toucher pour en choisir une</span></button>
+<input type="file" id="fichier" accept="image/*" multiple hidden>
+<div id="etat" role="status"></div>
+<div class="cherche"><input id="q" type="search" placeholder="Ajouter un objet par son nom" aria-label="Ajouter un objet par son nom" autocomplete="off"><div id="prop"></div></div>
+<div id="objets"></div>
+<details id="hist" hidden><summary></summary><div id="anciens"></div><button id="oubli">Vider l'historique</button></details>
+</section>
+<section class="box" aria-label="Ressources nécessaires">
+<div class="barre"><h2>Ressources</h2><label><input type="checkbox" id="tout"> Tout détailler</label><button id="copier">Copier</button><button id="vider">Tout vider</button></div>
+<div id="res"><p class="note">Chargement des recettes…</p></div>
+</section>
+</main>
+<footer><div class="wrap">Les captures sont lues sur ton appareil et ne sont envoyées nulle part. La première lecture télécharge environ 10 Mo. <span id="version"></span>WAKFU est une marque d'Ankama ; site non officiel. WAKFU MMORPG : © 2012-<span id="an">2026</span> Ankama Studio. Tous droits réservés.</div></footer>
+<script type="module">
+import{Moteur,RARETES}from'./craft-moteur.js';
+const TEINTES=['#c9d1d1','#c9d1d1','#6fd66f','#ff9d45','#ffe14d','#b98cff','#7cc7ff','#ff86c8'];
+const CLE='craft-wakfu',$=i=>document.getElementById(i);
+const fmt=n=>n.toLocaleString('fr-FR'),teinte=o=>TEINTES[o.rarete]||TEINTES[0],rar=o=>RARETES[o.rarete]||'Rareté '+o.rarete;
+// Tout texte passe par des nœuds texte : rien n'est inséré comme du HTML.
+function el(t,p={},...enf){const e=document.createElement(t);for(const[k,v]of Object.entries(p))k==='style'?e.style.cssText=v:k.includes('-')?e.setAttribute(k,v):e[k]=v;e.append(...enf.flat().filter(x=>x!=null&&x!==false));return e}
+const nomme=o=>el('span',{style:'color:'+teinte(o)},o.nom);
+
+$('an').textContent=new Date().getFullYear();
+let S={liste:[],stock:{},ouverts:[],tout:false,choix:{},histo:[]},M,lignes=[];
+try{S={...S,...JSON.parse(localStorage.getItem(CLE)||'{}')}}catch{}
+const sauver=()=>{try{localStorage.setItem(CLE,JSON.stringify(S))}catch{}};
+function dire(t,err){$('etat').textContent=t;$('etat').className=err?'err':''}
+const avant=id=>M.chaine(id,S.choix).slice(0,-1);
+
+function ajouter(nom,variante){
+  const deja=S.liste.find(x=>x.nom===nom);if(deja&&!variante)return;
+  const faisables=M.famille(nom).filter(o=>o.fabricable);if(!faisables.length)return;
+  // L'objet vu est l'objectif s'il se fabrique, sinon c'est le point de départ.
+  let cible=faisables.find(o=>o.id===variante),possede=null;
+  if(!cible){
+    const dessus=faisables.filter(o=>avant(o.id).includes(variante));if(dessus.length)possede=variante;
+    const l=dessus.length?dessus:faisables,usuels=l.filter(o=>o.rarete<=4);cible=(usuels.length?usuels:l).at(-1);
+  }
+  if(deja)Object.assign(deja,{cible:cible.id,possede});else S.liste.push({nom,cible:cible.id,possede,qte:1});
+}
+
+// Une entrée par objet, avec ses derniers réglages, la plus récente en tête.
+function retenir(x,tete){
+  const v=S.histo.find(h=>h.nom===x.nom),h={...x,date:v&&!tete?v.date:Date.now()};
+  if(v&&!tete)Object.assign(v,h);else S.histo=[h,...S.histo.filter(y=>y!==v)].slice(0,200);
+}
+function retirer(partis){
+  const ordre=[...S.liste],ouverts=S.ouverts;partis.forEach(x=>retenir(x,true));
+  S.liste=S.liste.filter(x=>!partis.includes(x));if(!S.liste.length)S.ouverts=[];
+  afficher();dire(partis.length>1?partis.length+' objets retirés. ':partis[0].nom+' retiré. ');
+  $('etat').append(el('button',{onclick:()=>{
+    ordre.forEach((x,i)=>{if(partis.includes(x)&&!S.liste.some(y=>y.nom===x.nom))S.liste.splice(i,0,x)});
+    S.ouverts=[...new Set([...S.ouverts,...ouverts])];dire('');afficher()}},'Annuler'));
+}
+function valider(x){
+  const o=M.objets.get(x.cible);if(!o?.fabricable)return false;
+  if(!avant(x.cible).includes(x.possede))x.possede=null;return true;
+}
+
+function objets(){
+  const puces=(titre,opts,actif,choisir)=>el('div',{className:'choix'},el('span',{className:'note'},titre),opts.map(o=>
+    el('button',{className:'puce','aria-pressed':String((o?.id??null)===actif),style:o?'--c:'+teinte(o):'',onclick:()=>{choisir(o?.id??null);afficher()}},o?rar(o)+' · niv. '+o.niveau:'Rien')));
+  $('objets').replaceChildren(...S.liste.map(x=>{
+    const c=M.objets.get(x.cible),av=avant(x.cible).map(i=>M.objets.get(i));
+    return el('div',{className:'obj'},el('div',{className:'haut'},el('b',{style:'color:'+teinte(c)},x.nom),
+        el('input',{type:'number',min:1,value:x.qte,'aria-label':'Quantité de '+x.nom,onchange:e=>{x.qte=Math.max(1,Math.floor(+e.target.value)||1);afficher()}}),
+        el('button',{onclick:()=>retirer([x])},'Retirer')),
+      av.length?puces("J'ai déjà",[null,...av],x.possede,v=>x.possede=v):null,
+      puces('Je veux',M.famille(x.nom).filter(o=>o.fabricable),x.cible,v=>{x.cible=v;valider(x)}))}));
+}
+function historique(){
+  const l=S.histo.filter(h=>!S.liste.some(x=>x.nom===h.nom)&&M.objets.has(h.cible));
+  $('hist').hidden=!l.length;$('hist').firstElementChild.textContent='Historique ('+l.length+')';
+  $('anciens').replaceChildren(...l.map(h=>{const o=M.objets.get(h.cible);return el('div',{className:'ancien'},
+    el('div',{},nomme(o),el('div',{className:'note'},(h.qte>1?h.qte+' × ':'')+rar(o)+' · niv. '+o.niveau+' · '+new Date(h.date).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}))),
+    el('button',{onclick:()=>{const{date,...x}=h;if(!valider(x))return dire(h.nom+" n'a plus de recette dans cette version du jeu.",true);S.liste.push(x);dire(h.nom+' remis dans la liste.');afficher()}},'Remettre'))}));
+}
+function ressources(){
+  if(!S.liste.length){lignes=[];$('res').replaceChildren(el('p',{className:'note'},'Ajoute une capture ou un objet pour voir la liste.'));return}
+  const r=M.calculer(S.liste.map(x=>({id:x.cible,possede:x.possede,qte:x.qte})),S);lignes=r.lignes;
+  const ligne=o=>el('tr',{className:o.manque?'':'fini'},
+    el('td',{},nomme(o),el('div',{className:'note'},o.equipement&&!o.fabricable?rar(o)+', à obtenir en jeu':o.metier?o.metier+' ':'',
+        o.fabricable&&!S.tout?el('button',{className:'lien','aria-label':(o.ouvert?'Replier ':'Détailler ')+o.nom,onclick:()=>{S.ouverts=o.ouvert?S.ouverts.filter(i=>i!==o.id):[...S.ouverts,o.id];afficher()}},o.ouvert?'Replier':'Détailler'):null),
+      o.ouvert&&o.recettes.length>1?el('select',{'aria-label':'Recette de '+o.nom,onchange:e=>{S.choix[o.id]=+e.target.value;afficher()}},o.recettes.map(c=>el('option',{value:c.id,selected:c.id===o.recette},c.texte))):null),
+    el('td',{},fmt(o.besoin)),
+    el('td',{},el('input',{type:'number',min:0,placeholder:'0',value:S.stock[o.id]||'','aria-label':'En stock : '+o.nom,onchange:e=>{const v=Math.max(0,Math.floor(+e.target.value)||0);if(v)S.stock[o.id]=v;else delete S.stock[o.id];afficher()}})),
+    el('td',{},o.manque?fmt(o.manque):'✓'));
+  const table=(t,l)=>l.length?el('table',{},el('thead',{},el('tr',{},[t,'Besoin','En stock','Manque'].map(h=>el('th',{},h)))),el('tbody',{},l.map(ligne))):null;
+  const det=el('details',{open:!!S.detail},el('summary',{},'Voir le détail par rareté'),r.etapes.map(e=>el('div',{className:'etape'},
+    el('div',{},e.qte>1?e.qte+' × ':'',nomme(e.vers),el('span',{className:'note'},' '+(e.de?rar(e.de):'Fabrication')+' → '+rar(e.vers)+', '+e.metier+' niv. '+e.niveau)),
+    el('div',{className:'note'},e.ingredients.map(i=>fmt(i.besoin)+' × '+i.nom).join(', ')))));
+  det.ontoggle=()=>{S.detail=det.open;sauver()};
+  $('res').replaceChildren(...[table('À réunir',lignes.filter(o=>!o.ouvert)),table('À fabriquer soi-même',lignes.filter(o=>o.ouvert)),det].filter(Boolean));
+}
+function afficher(){S.liste.forEach(x=>retenir(x));sauver();$('tout').checked=S.tout;objets();historique();ressources()}
+
+let ouvrier,num=0;const attentes=new Map();
+function lire(fichier){
+  if(!ouvrier){
+    ouvrier=new Worker('craft-ocr.js',{type:'module'});
+    ouvrier.onmessage=({data:d})=>{if(d.avancement!=null)return dire('Lecture de la capture… '+Math.round(d.avancement*100)+' %');
+      const a=attentes.get(d.id);attentes.delete(d.id);d.erreur?a.non(Error(d.erreur)):a.oui(d.lignes)};
+    ouvrier.onerror=()=>{attentes.forEach(a=>a.non(Error('navigateur trop ancien')));attentes.clear();ouvrier=null};
+  }
+  return new Promise((oui,non)=>{attentes.set(++num,{oui,non});ouvrier.postMessage({id:num,fichier})});
+}
+async function captures(fs){
+  fs=[...fs].filter(f=>f.type.startsWith('image/'));if(!fs.length)return dire("Ce fichier n'est pas une image.",true);
+  if(!M)return dire('Les recettes chargent encore, réessaie dans un instant.',true);
+  let n=0;const sans=[];
+  try{
+    for(const f of fs){
+      dire(ouvrier?'Lecture de la capture…':'Préparation de la lecture (la première fois, environ 10 Mo)…');
+      for(const o of M.analyser(await lire(f)))if(o.fabricable){ajouter(o.nom,o.variante);n++}else sans.push(o.nom);
+    }
+    dire((n?n+(n>1?' objets reconnus':' objet reconnu')+'. Vérifie les raretés ci-dessous.':sans.length?'':"Aucun nom d'objet reconnu. Cadre plus près du nom, ou cherche-le ci-dessous.")+(sans.length?' Sans recette : '+sans.join(', ')+'.':''),!n);
+    afficher();
+  }catch(e){dire('Lecture impossible ('+e.message+"). Tu peux chercher l'objet par son nom.",true)}
+}
+$('depot').onclick=()=>$('fichier').click();
+$('fichier').onchange=e=>{captures([...e.target.files]);e.target.value=''};
+addEventListener('paste',e=>{if(e.clipboardData.files.length){e.preventDefault();captures(e.clipboardData.files)}});
+addEventListener('dragover',e=>{e.preventDefault();$('depot').classList.add('dessus')});
+addEventListener('dragleave',()=>$('depot').classList.remove('dessus'));
+addEventListener('drop',e=>{e.preventDefault();$('depot').classList.remove('dessus');captures(e.dataTransfer.files)});
+$('q').oninput=()=>$('prop').replaceChildren(...(M?.chercher($('q').value)||[]).map(n=>el('button',{onclick:()=>{ajouter(n);$('q').value='';$('prop').replaceChildren();afficher()}},n)));
+$('tout').onchange=e=>{S.tout=e.target.checked;if(M)afficher()};
+$('vider').onclick=()=>{if(M&&S.liste.length)retirer([...S.liste])};
+$('oubli').onclick=()=>{if(confirm("Vider définitivement l'historique ?")){S.histo=[];afficher()}};
+$('copier').onclick=async()=>{
+  const t=lignes.filter(o=>!o.ouvert&&o.manque).map(o=>o.manque+' × '+o.nom+(o.equipement?' ('+rar(o)+')':'')).join('\n');
+  try{await navigator.clipboard.writeText(t);$('copier').textContent='Copié'}catch{$('copier').textContent='Copie refusée'}
+  setTimeout(()=>$('copier').textContent='Copier',1500)};
+try{
+  const r=await fetch('recettes.json');if(!r.ok)throw 0;
+  M=new Moteur(await r.json());S.liste=S.liste.filter(valider);
+  $('version').textContent=`Recettes : données officielles d'Ankama (version ${M.version}). `;afficher();
+}catch{$('res').replaceChildren(el('p',{className:'note'},'Impossible de charger les recettes. Recharge la page.'))}
+</script>
+</body>
+</html>

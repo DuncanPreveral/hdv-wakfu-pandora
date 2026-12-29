@@ -14,7 +14,8 @@ import urllib.request
 from pathlib import Path
 
 BASE = "https://wakfu.cdn.ankama.com/gamedata"
-TYPES = ["items", "actions", "equipmentItemTypes", "itemProperties", "states"]
+TYPES = ["items", "actions", "equipmentItemTypes", "itemProperties", "states",
+         "jobsItems", "recipes", "recipeIngredients", "recipeResults", "recipeCategories"]
 CACHE = Path(__file__).resolve().parent.parent / "data" / "items_cdn"
 
 

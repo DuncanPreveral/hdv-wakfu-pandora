@@ -25,9 +25,13 @@ Langue du projet : **français** (interface, commentaires, messages de commit).
   identifiant de compte.
 - Aucune fonctionnalité liée à la vente de kamas contre de l'argent réel.
 - Le site affiche une mention « WAKFU est une marque d'Ankama ; site non officiel ».
-- Les données officielles du CDN Ankama (voir plus bas) sont soumises à un contrat
-  de licence publié sur le forum officiel. Le relire avant toute redistribution des
-  fichiers du CDN (les copier dans le dépôt, par exemple).
+- Les données officielles du CDN Ankama (voir plus bas) sont soumises à la « Licence
+  d'utilisation de données WAKFU » (v. 1 du 11/03/2019, lien « ici » du sujet
+  https://www.wakfu.com/fr/forum/590-outils/416762-donnee-json), relue le 29/12/2026 :
+  usage personnel et **non commercial** pour un site ou une appli de fan ; ni cession ni
+  sous-licence des données ; retrait immédiat si Ankama le demande. Chaque page affiche
+  « WAKFU MMORPG : © 2012-[année en cours] Ankama Studio. Tous droits réservés. »
+  Donc : ni publicité, ni dons, ni vente, et jamais les fichiers bruts du CDN dans le dépôt.
 - Ne jamais inventer une valeur. Une ligne illisible est signalée et laissée vide,
   sans prix deviné.
 
@@ -47,12 +51,18 @@ tools/
   enregistrer.py            # filme la fenêtre de l'HDV (Ctrl+F9) → videos/
   releve.py                 # vidéo → relevé JSON (+ icônes des nouveaux objets)
   build_site.py             # relevés + icônes → docs/data.json et docs/icons.jpg
+  build_recettes.py         # cache CDN → docs/recettes.json
   icones.py                 # noms de fichiers des icônes, taille de la planche
   gabarit_entete.png        # en-tête des colonnes, sert à recaler une vidéo décalée
 docs/                       # ce que GitHub Pages sert
   index.html
   data.json                 # agrégat de tous les relevés, généré
   icons.jpg                 # planche d'icônes, générée
+  craft.html                # calcul de craft : capture → ressources (voir plus bas)
+  craft-moteur.js           # calcul des recettes et rapprochement des noms
+  craft-ocr.js              # lecture de la capture dans le navigateur (worker)
+  recettes.json             # recettes et noms officiels, généré par tools/build_recettes.py
+  ocr/                      # modèles PP-OCRv6 « tiny » (Apache 2.0)
 ```
 
 ## Format d'un relevé (`data/releves/*.json`)
@@ -200,6 +210,19 @@ ou si une zone lue sort de l'image. Une fenêtre de taille vraiment différente
 - Doit rester lisible sur téléphone, car les amis le consulteront surtout depuis
   leur mobile.
 - Échapper tout texte venant des données avant de l'insérer dans le HTML.
+
+## Page « Calcul de craft » (`docs/craft.html`)
+
+- Porte dans le navigateur l'appli locale `../CalculCraft` (Python). Tout se passe sur
+  l'appareil : la capture n'est jamais envoyée. Réglages, stock et historique sont dans
+  le `localStorage` (clé `craft-wakfu`).
+- `recettes.json` est un extrait des données du CDN Ankama : voir la règle sur la licence
+  (plus haut).
+- Après une mise à jour du jeu : `python tools/maj_cdn.py`, puis `python tools/build_recettes.py`.
+- L'OCR n'est chargé qu'à la première capture (modèles dans `docs/ocr/`, moteur
+  onnxruntime-web 1.31.1 depuis jsDelivr).
+- Rareté devinée d'après le mot, sinon le niveau, sinon la couleur du nom : toujours
+  modifiable par l'utilisateur.
 
 ## Hébergement (GitHub Pages)
 
