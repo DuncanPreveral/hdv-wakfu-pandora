@@ -277,6 +277,26 @@ def corriger(nom_lu, niveau, index):
     return meilleur, score
 
 
+# ---------------------------------------------------------------- filtres affichés
+
+def controler_filtres(f, cfg, recherche):
+    """Problèmes entre les filtres visibles dans l'image et ceux de la recherche."""
+    fa = cfg["filtres_affiches"]
+    lettres = lambda t: re.sub(r"[^a-z0-9]", "", normaliser(t))      # l'OCR perd des espaces
+    pastilles, champ = lire_texte(zone(f, fa["pastilles"]), psm=7), lire_texte(zone(f, fa["champ"]), psm=7)
+    attendu, erreurs = fa["attendu"].get(recherche), []
+    if attendu is None:
+        print(f"Attention : filtres non contrôlés, « {recherche} » est absente de config.json "
+              f"(filtres_affiches). Pastilles lues : « {pastilles} »")
+    elif lettres(pastilles) != lettres(attendu):
+        erreurs.append(f"filtres affichés « {pastilles} », attendus « {attendu} »")
+    if lettres(champ) != "rechercher":
+        erreurs.append(f"le champ de recherche n'est pas vide : « {champ} »")
+    if zone(f, fa["case_achetable"]).mean() > 100:      # 12 décochée, 219 cochée
+        erreurs.append("la case « Je peux l'acheter » est cochée")
+    return erreurs
+
+
 # ---------------------------------------------------------------- relevé
 
 def filtres(args):
@@ -322,7 +342,10 @@ def main():
     pages = pages_stables(args.video, cfg)
     print(f"{len(pages)} pages stables détectées. Lecture…")
 
-    erreurs, offres, numeros, nbs, totaux = [], [], [], set(), set()
+    offres, numeros, nbs, totaux = [], [], set(), set()
+    erreurs = controler_filtres(pages[0][1], cfg, args.recherche) if pages else ["aucune page stable détectée"]
+    if erreurs:      # mauvaise recherche : inutile de lire les pages
+        sys.exit("Aucun relevé écrit :\n" + "\n".join("  - " + e for e in erreurs))
     for rang, (img, f) in enumerate(pages, start=1):
         num, nb, total, lignes = lire_page(f, cfg)
         ou = f"page {num if num else '?'} (image {img})"

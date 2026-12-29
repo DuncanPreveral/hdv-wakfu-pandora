@@ -1,4 +1,4 @@
-"""Enregistre la fenêtre de l'HDV dans videos/, au signal d'une touche.
+"""Enregistre la fenêtre de l'HDV au signal d'une touche, puis publie le relevé sur le site.
 
 Le script reste en arrière-plan et ne fait rien tant que la touche n'est pas pressée :
   Ctrl+F9          commence à filmer, puis arrête (autant de fois que voulu)
@@ -12,25 +12,29 @@ Usage :
 
 Au signal, il repère l'HDV à l'écran grâce à l'en-tête des colonnes
 (tools/gabarit_entete.png) et filme cette zone seule, sans le curseur ni le son.
-Ses messages vont dans videos/enregistreur.log ; chaque vidéo finie y ajoute une
-ligne « VIDEO=… », à donner à tools/releve.py.
+À l'arrêt, tools/publier.py lit la vidéo, régénère le site, commite et pousse, en
+arrière-plan (quelques minutes). On peut filmer de nouveau pendant ce temps.
+Avec --sans-publier, il se contente de garder la vidéo.
+Tous les messages vont dans videos/enregistreur.log.
 
 Il ne fait que regarder l'écran : aucune touche ni aucun clic n'est envoyé au jeu.
 Les pages de l'HDV se tournent à la main (voir CLAUDE.md, règles).
 
-Signaux sonores : aigu = ça filme, grave = c'est arrêté, double grave = échec
-(HDV introuvable le plus souvent).
+Signaux sonores : aigu = ça filme, grave = c'est arrêté, trois notes montantes = relevé
+publié, double grave = échec (HDV introuvable, ou relevé refusé : voir le journal).
 
 Prérequis : Windows, ffmpeg, pip install opencv-python pillow.
 """
 import argparse
 import ctypes
 import json
+import queue
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import traceback
 import winsound
@@ -125,7 +129,7 @@ def derniere_recherche():
     return json.loads(rel[-1].read_text(encoding="utf-8"))["recherche"] if rel else "sans-nom"
 
 
-def filmer(ffmpeg, recherche):
+def filmer(ffmpeg, recherche, a_publier):
     """Filme l'HDV jusqu'au prochain raccourci. Renvoie ce raccourci (None si aucun)."""
     cfg = json.loads((RACINE / "config.json").read_text(encoding="utf-8"))
     region, score = localiser_hdv(cfg)
@@ -180,7 +184,29 @@ def filmer(ffmpeg, recherche):
     winsound.Beep(500, 250)
     dire(f"Vidéo enregistrée : {n / IMAGES_PAR_SECONDE:.0f} s, {video.stat().st_size / 1e6:.1f} Mo")
     dire(f"VIDEO={video.relative_to(RACINE).as_posix()}")
+    a_publier.put(video)
     return raccourci
+
+
+def publier_en_attente(a_publier):
+    """Publie les vidéos une par une, dans l'ordre, jusqu'à recevoir None."""
+    while (video := a_publier.get()) is not None:
+        dire(f"Analyse de {video.name}…")
+        try:
+            r = subprocess.run([Path(sys.executable).with_name("python.exe"), RACINE / "tools" / "publier.py", video],
+                               stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                               encoding="utf-8", errors="replace",
+                               creationflags=subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS)
+            dire(("PUBLIÉ" if r.returncode == 0 else "NON PUBLIÉ") + f" {video.name}\n" + r.stdout.strip())
+            reussi = r.returncode == 0
+        except Exception:
+            dire(f"NON PUBLIÉ {video.name}\n" + traceback.format_exc())
+            reussi = False
+        if reussi:
+            for note in (700, 900, 1200):
+                winsound.Beep(note, 120)
+        else:
+            bip_echec()
 
 
 # ---------------------------------------------------------------- démarrage avec Windows
@@ -218,6 +244,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--touche", default="F9", help="F1 à F11, pressée avec Ctrl (par défaut F9)")
     ap.add_argument("--recherche", help="par défaut, celle du dernier relevé")
+    ap.add_argument("--sans-publier", action="store_true", help="garder la vidéo sans l'analyser")
     ap.add_argument("--installer", action="store_true", help="démarrer avec Windows")
     ap.add_argument("--desinstaller", action="store_true", help="ne plus démarrer avec Windows")
     args = ap.parse_args()
@@ -246,18 +273,24 @@ def main():
              "l'utilise (en choisir une autre avec --touche).")
         sys.exit(1)
 
+    a_publier = queue.Queue()
+    if not args.sans_publier:      # pas « daemon » : fermer l'enregistreur laisse finir la publication
+        threading.Thread(target=publier_en_attente, args=(a_publier,)).start()
     dire(f"Prêt. Ctrl+{touche} : filmer / arrêter. Ctrl+Maj+{touche} : fermer l'enregistreur.")
-    while True:
-        raccourci = attendre_touche()
-        if raccourci == FILMER:
-            try:
-                raccourci = filmer(ffmpeg, args.recherche)
-            except Exception:      # un échec ne doit pas fermer l'enregistreur
-                dire("Erreur inattendue :\n" + traceback.format_exc())
-                bip_echec()
-        if raccourci == FERMER:
-            dire("Fermé.")
-            return
+    try:
+        while True:
+            raccourci = attendre_touche()
+            if raccourci == FILMER:
+                try:
+                    raccourci = filmer(ffmpeg, args.recherche, a_publier)
+                except Exception:      # un échec ne doit pas fermer l'enregistreur
+                    dire("Erreur inattendue :\n" + traceback.format_exc())
+                    bip_echec()
+            if raccourci == FERMER:
+                dire("Fermé.")
+                return
+    finally:
+        a_publier.put(None)
 
 
 if __name__ == "__main__":
